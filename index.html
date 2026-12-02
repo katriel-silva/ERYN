@@ -7,7 +7,7 @@
   <title>Eryn — Sites, agendamento e automações | Francisco Beltrão, PR</title>
   <meta name="description" content="A Eryn cria sites, agendamento online, catálogos com pedido pelo WhatsApp e automações e sistemas sob medida para empresas de todos os tamanhos. Presencial em Francisco Beltrão e região, online para todo o Brasil." />
   <link rel="canonical" href="https://eryn.com.br/" />
-  <meta name="theme-color" content="#F3EEE2" />
+  <meta name="theme-color" content="#0A2A20" />
 
   <!--
     DETECTA JAVASCRIPT
@@ -36,17 +36,23 @@
 
   <!--
     FONTES
-    Clash Display → títulos (fonte da marca)
-    Inter         → textos corridos
+    Clash Display    → títulos (fonte da marca)
+    Instrument Serif → palavras em itálico de destaque nos títulos
+    Inter            → textos corridos
   -->
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 
   <!-- Todo o visual está em styles.css -->
-  <link rel="stylesheet" href="styles.css" />
+  <!--
+    ?v=10 no fim dos arquivos: "versão". Quando mudar o CSS ou o JS,
+    aumente esse número (v=4, v=5...) nos três arquivos. Assim o navegador
+    e o GitHub Pages baixam o arquivo novo na hora, em vez de usar o antigo guardado.
+  -->
+  <link rel="stylesheet" href="styles.css?v=10" />
 
   <!--
     DADOS ESTRUTURADOS (JSON-LD)
@@ -128,9 +134,8 @@
 
   <!--
     NAVBAR
-    Transparente, só com a logo.
-    O scripts.js troca a cor da logo (classe .on-dark) quando ela passa
-    por cima de uma seção escura (data-tema="escuro").
+    Transparente, só com a logo. Fica no topo da página e rola junto
+    com o conteúdo (não fica fixa por cima das outras seções).
   -->
   <nav class="nav" id="nav">
     <a href="#inicio" class="nav-logo" aria-label="Eryn, voltar ao início">
@@ -141,47 +146,97 @@
   <main id="conteudo">
 
     <!-- ══════════════════════════════════════
-         HERO
-         Esquerda: título, texto e botões.
-         Direita: celular com conversa animada mostrando,
-         na prática, o que a Eryn entrega.
+         HERO — "HORIZONTE"
+         Fundo verde-floresta com grão de filme e um horizonte
+         curvo iluminado (como um nascer do sol visto do alto).
+         No centro: frase, texto e botões.
+         Embaixo: o PRODUTO surgindo sobre o horizonte
+         (painel no computador + celular com a conversa animada).
+         O painel e a conversa são EXEMPLOS, não dados reais.
     ══════════════════════════════════════ -->
     <section id="inicio" class="hero">
-      <div class="hero-inner">
 
-        <div class="hero-text">
-          <h1 class="hero-title">
-            <span class="ln"><span>Menos tempo</span></span>
-            <span class="ln"><span>no WhatsApp.</span></span>
-            <span class="ln"><span>Mais tempo no</span></span>
-            <span class="ln"><span>seu negócio.</span></span>
-          </h1>
+      <div class="hero-fundo" aria-hidden="true">
+        <div class="horizonte"></div>
+        <div class="grao"></div>
+      </div>
 
-          <p class="hero-lead hero-fade" style="--d: .55s">
-            A Eryn cria sites, agendamento online, catálogos com pedido pelo WhatsApp, automações e sistemas sob medida, do comércio do bairro à empresa com vários setores. Você explica como trabalha; a gente monta, coloca no ar e continua cuidando.
-          </p>
+      <div class="wrap hero-centro">
+        <p class="selo hero-fade" style="--d: .05s">
+          <span class="dot-on" aria-hidden="true"></span>
+          Atendemos Francisco Beltrão e todo o Brasil
+        </p>
 
-          <div class="hero-btns hero-fade" style="--d: .7s">
-            <a href="https://wa.me/5546988224523?text=Oi!%20Vim%20pelo%20site%20da%20Eryn." target="_blank" rel="noopener noreferrer" class="btn">
-              <svg width="18" height="18" aria-hidden="true"><use href="#icon-wa"/></svg>
-              Conversar no WhatsApp
-            </a>
-            <a href="#como-funciona" class="btn-line">Ver como funciona</a>
+        <h1 class="hero-title">
+          <span class="ln"><span>Pare de fazer na mão</span></span>
+          <span class="ln"><span>o que um <em>sistema</em> faz sozinho.</span></span>
+        </h1>
+
+        <p class="hero-lead hero-fade" style="--d: .45s">
+          A Eryn cria sites, agendamento online, catálogos com pedido no WhatsApp e automações, do comércio do bairro à empresa com vários setores. A gente monta, coloca no ar e continua cuidando.
+        </p>
+
+        <div class="hero-btns hero-fade" style="--d: .6s">
+          <a href="https://wa.me/5546988224523?text=Oi!%20Vim%20pelo%20site%20da%20Eryn." target="_blank" rel="noopener noreferrer" class="btn btn-mel">
+            <svg width="18" height="18" aria-hidden="true"><use href="#icon-wa"/></svg>
+            Conversar no WhatsApp
+          </a>
+          <a href="#como-funciona" class="btn-line btn-line-claro">Ver como funciona</a>
+        </div>
+      </div>
+
+      <!--
+        VITRINE DO PRODUTO
+        Painel (só em telas médias e grandes) + celular por cima.
+        O scripts.js anima a conversa do celular e a vitrine sobe
+        um pouco conforme a pessoa rola a página.
+      -->
+      <div class="wrap vitrine hero-fade" style="--d: .8s" id="vitrine">
+
+        <div class="painel" aria-hidden="true">
+          <div class="painel-barra"><i></i><i></i><i></i><span>painel.seunegocio.com.br</span></div>
+          <div class="painel-corpo">
+            <aside class="painel-menu">
+              <b class="pm-logo">Seu negócio</b>
+              <span class="pm-item ativo">Início</span>
+              <span class="pm-item">Agenda</span>
+              <span class="pm-item">Pedidos</span>
+              <span class="pm-item">Mensagens</span>
+              <span class="pm-item">Clientes</span>
+            </aside>
+            <div class="painel-main">
+              <div class="pm-ola">Bom dia! Aqui está o resumo de hoje.</div>
+              <div class="pm-cards">
+                <div class="pm-card pm-card-destaque"><small>Respondidas sozinhas</small><strong>38</strong><em>fora do horário: 9</em></div>
+                <div class="pm-card"><small>Agendamentos hoje</small><strong>12</strong><em>3 novos desde ontem</em></div>
+                <div class="pm-card"><small>Pedidos no WhatsApp</small><strong>5</strong><em>2 aguardando envio</em></div>
+              </div>
+              <div class="pm-linhas">
+                <div class="pm-bloco">
+                  <div class="pm-titulo">Próximos horários</div>
+                  <div class="pm-linha"><span>14:00</span>Corte e barba<i class="ok">confirmado</i></div>
+                  <div class="pm-linha"><span>15:30</span>Corte<i class="ok">confirmado</i></div>
+                  <div class="pm-linha"><span>16:00</span>Sobrancelha<i>aguardando</i></div>
+                </div>
+                <div class="pm-bloco">
+                  <div class="pm-titulo">Semana</div>
+                  <div class="pm-grafico">
+                    <span style="--h:45%"></span><span style="--h:62%"></span><span style="--h:54%"></span><span style="--h:78%"></span><span style="--h:70%"></span><span style="--h:92%"></span><span style="--h:36%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-
-          <p class="hero-note hero-fade" style="--d: .85s">
-            <span class="dot-on" aria-hidden="true"></span>
-            Presencial em Francisco Beltrão e região, online para todo o Brasil.
-          </p>
         </div>
 
         <!--
           CELULAR DEMONSTRATIVO
           As conversas são EXEMPLOS (não são clientes reais).
           O scripts.js lê os roteiros e mostra mensagem por mensagem.
-          Os botões abaixo do celular trocam o exemplo.
+          Os botões abaixo trocam o exemplo.
         -->
-        <div class="hero-demo hero-fade" style="--d: .35s">
+        <div class="hero-demo">
+          <div class="phone-wrap">
           <div class="phone" aria-live="polite">
             <div class="phone-top">
               <div class="phone-av" id="demo-av" aria-hidden="true">B</div>
@@ -198,16 +253,51 @@
               <span id="demo-toast-txt">Novo agendamento</span>
             </div>
           </div>
+          </div><!-- /phone-wrap -->
+        </div>
 
+        <div class="demo-controle">
           <div class="demo-tabs" role="tablist" aria-label="Escolha um exemplo">
             <button class="demo-tab" role="tab" aria-selected="true" data-cena="barbearia">Barbearia</button>
             <button class="demo-tab" role="tab" aria-selected="false" data-cena="loja">Loja</button>
             <button class="demo-tab" role="tab" aria-selected="false" data-cena="restaurante">Restaurante</button>
             <button class="demo-tab" role="tab" aria-selected="false" data-cena="empresa">Empresa</button>
           </div>
-          <p class="demo-caption">Exemplo de atendimento automático</p>
+          <p class="demo-caption">Exemplos de painel e atendimento automático</p>
         </div>
+      </div>
+    </section>
 
+    <!-- ══════════════════════════════════════
+         FUNCIONA COM
+         Ferramentas que o cliente já usa e com as quais
+         os sistemas da Eryn conversam. (Não são clientes.)
+    ══════════════════════════════════════ -->
+    <section class="integra" aria-label="Funciona junto com o que você já usa">
+      <div class="wrap integra-inner">
+        <p class="integra-txt">Funciona junto com o que você já usa</p>
+        <ul class="integra-lista">
+          <li>
+            <svg width="22" height="22" aria-hidden="true"><use href="#icon-wa"/></svg>
+            WhatsApp
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            Instagram
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            Google Agenda
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Google Maps
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3"/></svg>
+            Planilhas
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -218,10 +308,13 @@
          Para adicionar: duplique um <li class="par">.
     ══════════════════════════════════════ -->
     <section class="sec sec-creme" id="antes-depois">
-      <div class="wrap">
-        <h2 class="sec-title reveal">Reconhece alguma dessas?</h2>
-        <p class="sec-sub reveal">Coisas que viram rotina e ninguém percebe quanto tempo levam.</p>
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 class="sec-title reveal">Reconhece alguma dessas?</h2>
+          <p class="sec-sub reveal">Coisas que viram rotina e ninguém percebe quanto tempo levam.</p>
+        </div>
 
+        <div>
         <div class="pares-head" aria-hidden="true">
           <span>Hoje</span>
           <span>Com a Eryn</span>
@@ -249,55 +342,119 @@
             <p class="par-eryn">Um painel simples, para ver e atualizar tudo pelo celular.</p>
           </li>
         </ul>
+        </div>
       </div>
     </section>
 
     <!-- ══════════════════════════════════════
-         SERVIÇOS
-         Seção escura (data-tema="escuro" → logo fica creme).
-         Para adicionar um serviço: duplique um <article class="srv">.
+         SERVIÇOS — mosaico colorido
+         Fundo verde floresta com uma onda creme animada no topo.
+         Cada cartão tem uma cor da paleta e uma mini animação
+         que mostra o serviço funcionando. As animações só rodam
+         quando o cartão está na tela (classe .ativo, vem do JS).
+         Para editar o texto, mexa só dentro de .bx-txt.
     ══════════════════════════════════════ -->
-    <section class="sec sec-floresta" id="servicos" data-tema="escuro">
+    <section class="sec sec-floresta sec-onda" id="servicos">
+
+      <!-- Onda: duas camadas de SVG deslizando devagar, como água -->
+      <div class="onda" aria-hidden="true">
+        <svg class="onda-1" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 0H2880V46C2640 86 2400 86 2160 46S1680 6 1440 46 960 86 720 46 240 6 0 46Z"/></svg>
+        <svg class="onda-2" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 0H2880V36C2640 76 2400 76 2160 36S1680 -4 1440 36 960 76 720 36 240 -4 0 36Z"/></svg>
+      </div>
+
       <div class="wrap">
         <h2 class="sec-title reveal">O que a gente faz</h2>
         <p class="sec-sub reveal">Dá pra começar por um e somar os outros quando fizer sentido.</p>
 
-        <div class="srv-grid">
-          <article class="srv reveal">
-            <div class="srv-ic" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+        <div class="bento">
+
+          <!-- 1. SITE — cartão creme, navegador "se montando" -->
+          <article class="bx bx-creme reveal">
+            <div class="bx-txt">
+              <h3 class="bx-title">Site profissional</h3>
+              <p class="bx-desc">A página da sua empresa com endereço próprio, fotos, serviços e um botão direto pro seu WhatsApp. Pensado primeiro para o celular.</p>
+              <p class="bx-pra">Para quem ainda não tem site ou tem um que não representa mais o negócio.</p>
             </div>
-            <h3 class="srv-title">Site profissional</h3>
-            <p class="srv-desc">A página da sua empresa com endereço próprio, fotos, serviços e um botão direto pro seu WhatsApp. Pensado primeiro para o celular.</p>
-            <p class="srv-pra">Para quem ainda não tem site ou tem um que não representa mais o negócio.</p>
+            <div class="bx-art art-site" aria-hidden="true">
+              <div class="br">
+                <div class="br-bar"><i></i><i></i><i></i><span>seunegocio.com.br</span></div>
+                <div class="br-body">
+                  <div class="br-hero"><b></b><b></b></div>
+                  <div class="br-l br-l1"></div>
+                  <div class="br-l br-l2"></div>
+                  <div class="br-row">
+                    <span class="br-btn">Chamar no WhatsApp</span>
+                  </div>
+                  <div class="br-cards"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="srv reveal">
-            <div class="srv-ic" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+          <!-- 2. AGENDAMENTO — cartão mel, horário sendo marcado -->
+          <article class="bx bx-mel reveal">
+            <div class="bx-txt">
+              <h3 class="bx-title">Agendamento online</h3>
+              <p class="bx-desc">O cliente escolhe o serviço e o horário livre, e recebe lembrete antes. Você acompanha tudo numa agenda só.</p>
+              <p class="bx-pra">Para barbearias, salões, clínicas e estúdios.</p>
             </div>
-            <h3 class="srv-title">Agendamento online</h3>
-            <p class="srv-desc">O cliente escolhe o serviço e o horário livre, e recebe lembrete antes. Você acompanha tudo numa agenda só, sem horário marcado em dobro.</p>
-            <p class="srv-pra">Para barbearias, salões, clínicas e estúdios.</p>
+            <div class="bx-art art-agenda" aria-hidden="true">
+              <div class="ag-dia">Quinta, 15h às 18h</div>
+              <div class="ag-grade">
+                <span class="ag ag-ocupado">15:00</span>
+                <span class="ag ag-alvo">15:30</span>
+                <span class="ag">16:00</span>
+                <span class="ag ag-ocupado">16:30</span>
+                <span class="ag">17:00</span>
+                <span class="ag ag-ocupado">17:30</span>
+              </div>
+              <div class="ag-ok">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Marcado: quinta, 15h30
+              </div>
+            </div>
           </article>
 
-          <article class="srv reveal">
-            <div class="srv-ic" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+          <!-- 3. CATÁLOGO — cartão menta, produto indo pro pedido -->
+          <article class="bx bx-menta reveal">
+            <div class="bx-txt">
+              <h3 class="bx-title">Catálogo com pedido no WhatsApp</h3>
+              <p class="bx-desc">Seus produtos com foto, tamanho e estoque. O cliente monta o pedido no site e ele chega pronto na sua conversa.</p>
+              <p class="bx-pra">Para lojas, confeitarias, marmitarias e quem vende por encomenda.</p>
             </div>
-            <h3 class="srv-title">Catálogo com pedido no WhatsApp</h3>
-            <p class="srv-desc">Seus produtos com foto, tamanho e estoque. O cliente monta o pedido no site e ele chega pronto na sua conversa, sem ida e volta.</p>
-            <p class="srv-pra">Para lojas, confeitarias, marmitarias e quem vende por encomenda.</p>
+            <div class="bx-art art-cat" aria-hidden="true">
+              <div class="cat-grade">
+                <div class="cat-item"><span class="cat-foto cf1"></span><b></b><i>+</i></div>
+                <div class="cat-item cat-alvo"><span class="cat-foto cf2"></span><b></b><i>+</i></div>
+                <div class="cat-item"><span class="cat-foto cf3"></span><b></b><i>+</i></div>
+              </div>
+              <div class="cat-pedido">
+                <svg width="16" height="16" aria-hidden="true"><use href="#icon-wa"/></svg>
+                Pedido enviado pelo WhatsApp
+              </div>
+            </div>
           </article>
 
-          <article class="srv reveal">
-            <div class="srv-ic" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5-5-5M12 19h8"/></svg>
+          <!-- 4. AUTOMAÇÕES — cartão verde, mensagem percorrendo o fluxo -->
+          <article class="bx bx-eucalipto reveal">
+            <div class="bx-txt">
+              <h3 class="bx-title">Automações e sistemas sob medida</h3>
+              <p class="bx-desc">Atendimento automático, painéis de controle e sistemas internos para tirar da sua rotina o que é repetitivo.</p>
+              <p class="bx-pra">Para empresas maiores, com setores e processos que ainda dependem de planilha, papel e mensagem.</p>
             </div>
-            <h3 class="srv-title">Automações e sistemas sob medida</h3>
-            <p class="srv-desc">Atendimento automático, painéis de controle e sistemas internos para tirar da sua rotina o que é repetitivo.</p>
-            <p class="srv-pra">Para empresas maiores, com setores e processos que ainda dependem de planilha, papel e mensagem.</p>
+            <div class="bx-art art-flow" aria-hidden="true">
+              <div class="fl-no fl-in">Mensagem chega</div>
+              <div class="fl-cabo"><span></span></div>
+              <div class="fl-no fl-meio">Eryn entende o pedido</div>
+              <div class="fl-cabo"><span></span></div>
+              <div class="fl-saidas">
+                <div class="fl-no fl-s fl-s1">Responde</div>
+                <div class="fl-no fl-s fl-s2">Agenda</div>
+                <div class="fl-no fl-s fl-s3">Avisa a equipe</div>
+              </div>
+            </div>
           </article>
+
         </div>
       </div>
     </section>
@@ -345,6 +502,64 @@
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PLANOS
+         Três formatos de contratação. Sem preço fixo no site:
+         o valor vai na proposta, depois da conversa.
+         Para mostrar preço, troque o texto de .plano-preco.
+    ══════════════════════════════════════ -->
+    <section class="sec sec-creme" id="planos">
+      <div class="wrap">
+        <h2 class="sec-title reveal">Escolha por onde começar</h2>
+        <p class="sec-sub reveal">Todos os planos incluem hospedagem, suporte e ajustes. Você pode subir de plano quando o negócio pedir.</p>
+
+        <div class="planos">
+          <article class="plano reveal">
+            <h3 class="plano-nome">Presença</h3>
+            <p class="plano-desc">Para quem precisa ser encontrado e passar confiança.</p>
+            <p class="plano-preco">Valor na proposta</p>
+            <ul class="plano-itens">
+              <li>Site profissional, feito para celular</li>
+              <li>Endereço próprio (.com.br)</li>
+              <li>Botão direto para o seu WhatsApp</li>
+              <li>Aparecer no Google e no Maps</li>
+              <li>Hospedagem e ajustes de texto e foto</li>
+            </ul>
+            <a href="https://wa.me/5546988224523?text=Oi!%20Quero%20saber%20do%20plano%20Presen%C3%A7a." target="_blank" rel="noopener noreferrer" class="btn-line plano-btn">Quero este</a>
+          </article>
+
+          <article class="plano plano-destaque reveal">
+            <span class="plano-selo">Recomendado para começar</span>
+            <h3 class="plano-nome">Atendimento</h3>
+            <p class="plano-desc">Para quem quer parar de responder tudo na mão.</p>
+            <p class="plano-preco">Valor na proposta</p>
+            <ul class="plano-itens">
+              <li>Tudo do plano Presença</li>
+              <li>Agendamento online ou catálogo com pedido no WhatsApp</li>
+              <li>Painel simples para acompanhar tudo</li>
+              <li>Respostas automáticas para as perguntas de sempre</li>
+              <li>Mudanças de visual sem custo extra</li>
+            </ul>
+            <a href="https://wa.me/5546988224523?text=Oi!%20Quero%20saber%20do%20plano%20Atendimento." target="_blank" rel="noopener noreferrer" class="btn btn-mel plano-btn">Quero este</a>
+          </article>
+
+          <article class="plano reveal">
+            <h3 class="plano-nome">Sob medida</h3>
+            <p class="plano-desc">Para empresas com setores e processos próprios.</p>
+            <p class="plano-preco">Valor na proposta</p>
+            <ul class="plano-itens">
+              <li>Diagnóstico dos processos da empresa</li>
+              <li>Sistema interno feito para o seu fluxo</li>
+              <li>Automações entre setores e ferramentas</li>
+              <li>Atendimento automático no WhatsApp</li>
+              <li>Evolução contínua com a mesma equipe</li>
+            </ul>
+            <a href="https://wa.me/5546988224523?text=Oi!%20Quero%20um%20sistema%20sob%20medida." target="_blank" rel="noopener noreferrer" class="btn-line plano-btn">Falar sobre o meu caso</a>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -482,9 +697,10 @@
     <!-- ══════════════════════════════════════
          CHAMADA FINAL (CTA)
     ══════════════════════════════════════ -->
-    <section class="cta" id="contato" data-tema="escuro">
+    <section class="cta" id="contato">
+      <div class="aurora aurora-cta" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="wrap cta-inner">
-        <h2 class="cta-title reveal">Vamos conversar sobre o seu negócio?</h2>
+        <h2 class="cta-title reveal">Vamos conversar sobre o seu <em>negócio</em>?</h2>
         <p class="cta-sub reveal">Conta pra gente como funciona o seu dia a dia. A primeira conversa é sem custo.</p>
         <div class="cta-btns reveal">
           <a href="https://wa.me/5546988224523?text=Oi!%20Vim%20pelo%20site%20da%20Eryn." target="_blank" rel="noopener noreferrer" class="btn btn-creme">
@@ -504,7 +720,7 @@
        Os contatos individuais dos sócios saíram daqui:
        o canal oficial é o WhatsApp e o Instagram da Eryn.
   ══════════════════════════════════════ -->
-  <footer class="footer" data-tema="escuro">
+  <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-marca">
         <svg width="68" height="21" aria-hidden="true"><use href="#logo-eryn"/></svg>
@@ -521,6 +737,6 @@
   </footer>
 
   <!-- Toda a interatividade está em scripts.js (defer = roda depois do HTML carregar) -->
-  <script src="scripts.js" defer></script>
+  <script src="scripts.js?v=10" defer></script>
 </body>
 </html>

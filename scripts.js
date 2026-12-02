@@ -5,9 +5,11 @@
    Índice:
    1. Preferência de "reduzir movimento"
    2. Animação de entrada ao rolar (reveal)
-   3. Rolagem: cor da logo, botão do WhatsApp e linha do "Como funciona"
+   3. Rolagem: botão do WhatsApp e linha do "Como funciona"
+   3b. Mini animações dos serviços (só rodam quando visíveis)
    4. Perguntas frequentes (accordion)
    5. Celular demonstrativo do hero (conversas animadas)
+   6. Horizonte do topo (brilho e vitrine reagem à rolagem)
 ════════════════════════════════════════ */
 
 
@@ -58,15 +60,12 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 /* ──────────────────────────────────────
    3. COISAS QUE DEPENDEM DA ROLAGEM
    Tudo roda dentro de um requestAnimationFrame para não pesar:
-   a) Logo: fica creme quando está sobre uma seção escura
-   b) Botão do WhatsApp: aparece depois que sai do topo
-   c) "Como funciona": a linha verde cresce e os números acendem
+   a) Botão do WhatsApp: aparece depois que sai do topo
+   b) "Como funciona": a linha verde cresce e os números acendem
 ────────────────────────────────────── */
 (function () {
-  var nav       = document.getElementById('nav');
   var hero      = document.getElementById('inicio');
   var waBotao   = document.querySelector('.wa-float');
-  var escuras   = document.querySelectorAll('[data-tema="escuro"]');
   var passos    = document.getElementById('passos');
   var listaPassos = passos ? passos.querySelectorAll('.passo') : [];
   var agendado  = false;
@@ -75,21 +74,12 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     agendado = false;
     var alturaTela = window.innerHeight;
 
-    // a) Logo: o centro da navbar está em cima de alguma seção escura?
-    var meioNav = nav.offsetHeight / 2;
-    var sobreEscuro = false;
-    escuras.forEach(function (sec) {
-      var r = sec.getBoundingClientRect();
-      if (r.top <= meioNav && r.bottom >= meioNav) sobreEscuro = true;
-    });
-    nav.classList.toggle('on-dark', sobreEscuro);
-
-    // b) Botão flutuante: aparece quando 60% do hero já passou
+    // a) Botão flutuante: aparece quando 60% do hero já passou
     if (waBotao && hero) {
       waBotao.classList.toggle('show', window.scrollY > hero.offsetHeight * 0.6);
     }
 
-    // c) Linha do tempo: progresso de 0 a 1 conforme a lista passa
+    // b) Linha do tempo: progresso de 0 a 1 conforme a lista passa
     //    pela "linha de leitura" (60% da altura da tela)
     if (passos) {
       var linhaLeitura = alturaTela * 0.6;
@@ -115,6 +105,31 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   window.addEventListener('scroll', agendar, { passive: true });
   window.addEventListener('resize', agendar);
   atualizar();
+}());
+
+
+/* ──────────────────────────────────────
+   3b. MINI ANIMAÇÕES DOS SERVIÇOS
+   Cada cartão (.bx) ganha .ativo enquanto está visível na tela.
+   O CSS só deixa as animações rodarem com .ativo, então elas
+   não gastam bateria quando ninguém está vendo.
+────────────────────────────────────── */
+(function () {
+  var cartoes = document.querySelectorAll('.bx');
+  if (!cartoes.length || semMovimento) return;
+
+  if (!('IntersectionObserver' in window)) {
+    cartoes.forEach(function (c) { c.classList.add('ativo'); });
+    return;
+  }
+
+  var vigia = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      e.target.classList.toggle('ativo', e.isIntersecting);
+    });
+  }, { threshold: 0.25 });
+
+  cartoes.forEach(function (c) { vigia.observe(c); });
 }());
 
 
@@ -338,4 +353,31 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   });
 
   tocar(0);
+}());
+
+
+/* ──────────────────────────────────────
+   6. HORIZONTE DO TOPO
+   Enquanto a pessoa rola o topo, --nascer vai de 0 a 1:
+   o brilho do horizonte aumenta e a vitrine (painel + celular)
+   sobe um pouquinho, como se estivesse "nascendo".
+────────────────────────────────────── */
+(function () {
+  var hero = document.getElementById('inicio');
+  if (!hero || semMovimento) return;
+  var agendado = false;
+
+  function atualizar() {
+    agendado = false;
+    var p = window.scrollY / (hero.offsetHeight * 0.6);
+    p = Math.max(0, Math.min(1, p));
+    hero.style.setProperty('--nascer', p.toFixed(3));
+  }
+
+  window.addEventListener('scroll', function () {
+    if (agendado) return;
+    agendado = true;
+    window.requestAnimationFrame(atualizar);
+  }, { passive: true });
+  atualizar();
 }());
