@@ -1,0 +1,104 @@
+/* ════════════════════════════════════════
+   ERYN — TEMA MUSGO (versão alternativa)
+   tema-musgo.css
+
+   Como usar: no index.html, logo DEPOIS da linha do styles.css, coloque:
+     <link rel="stylesheet" href="tema-musgo.css" />
+   Para voltar à paleta verde e creme, é só apagar essa linha.
+
+   O que muda:
+   - Cores: verde-musgo/oliva, caramelo, bege, off-white, marrom e rosa-claro
+   - Topo (hero) escuro, com o texto claro e o botão principal em caramelo
+════════════════════════════════════════ */
+
+
+/* ── 1. NOVAS CORES ────────────────────────
+   Os mesmos nomes de variável do styles.css,
+   só com valores novos. O site inteiro acompanha.
+─────────────────────────────────────────── */
+:root {
+  --floresta:     #3B4329;  /* musgo profundo: títulos, botões, seções escuras */
+  --floresta-2:   #4B5535;  /* hover */
+  --floresta-3:   #1F2317;  /* rodapé */
+  --musgo:        #6E7B46;  /* oliva: ícones, números, detalhes */
+  --broto:        #A3B85C;  /* oliva vivo: pontinho "online" e confirmações */
+  --broto-claro:  #DCC7A1;  /* texto de apoio no fundo escuro (bege dourado) */
+  --eucalipto:    #5A4231;  /* marrom: cartão escuro dos serviços */
+  --salvia:       #A9B183;  /* oliva claro */
+  --menta:        #E8DCC5;  /* bege */
+
+  --mel:          #C88A4D;  /* caramelo: destaque quente */
+  --mel-claro:    #EFD8BB;  /* caramelo claro */
+  --rosa:         #EDD5CC;  /* rosa-claro, só num cartão */
+
+  --creme:        #F7F2E9;  /* off-white: fundo principal */
+  --creme-claro:  #FCF9F4;
+  --areia:        #ECE2D0;  /* bege: fundo alternativo */
+  --linha:        #DED0B8;
+
+  --tinta:        #2B2721;  /* texto principal (marrom quase preto) */
+  --tinta-suave:  #6B6254;
+  --creme-suave:  rgba(247, 242, 233, 0.72);
+
+  --chat-fundo:    #EFE7D8;
+  --bolha-negocio: #E3E6C9;
+
+  /* Só deste tema: fundo do topo e do CTA */
+  --noite:        #23281A;
+}
+
+
+/* ── 2. TOPO ESCURO ────────────────────── */
+.hero { background: var(--noite); }
+
+/* Aurora em tons de oliva, caramelo e marrom sobre o escuro */
+.hero .aurora span:nth-child(1) { background: rgba(110, 123, 70, 0.55); }
+.hero .aurora span:nth-child(2) { background: rgba(90, 66, 49, 0.75); }
+.hero .aurora span:nth-child(3) { background: rgba(200, 138, 77, 0.22); }
+
+.nav-logo                { color: var(--creme); }
+.hero-title              { color: var(--creme); }
+.hero-lead               { color: rgba(247, 242, 233, 0.74); }
+.hero-note               { color: rgba(247, 242, 233, 0.62); }
+
+/* Botão principal do topo em caramelo, para chamar atenção no escuro */
+.hero .btn               { background: var(--mel); color: var(--noite); }
+.hero .btn:hover         { background: #D69A5D; }
+.hero .btn-line          { border-color: rgba(247, 242, 233, 0.28); color: var(--creme); }
+.hero .btn-line:hover    { border-color: var(--creme); background: rgba(247, 242, 233, 0.06); }
+
+/* Celular: moldura um pouco mais clara que o fundo, com borda sutil */
+.hero .phone {
+  background: #343A26;
+  box-shadow:
+    0 40px 80px -30px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(247, 242, 233, 0.08);
+}
+
+/* Abas de exemplo sobre o escuro */
+.hero .demo-tabs {
+  background: rgba(247, 242, 233, 0.06);
+  border-color: rgba(247, 242, 233, 0.14);
+}
+.hero .demo-tab                          { color: rgba(247, 242, 233, 0.7); }
+.hero .demo-tab:hover                    { color: var(--creme); }
+.hero .demo-tab[aria-selected="true"]    { background: var(--mel); color: var(--noite); }
+.hero .demo-caption                      { color: rgba(247, 242, 233, 0.55); }
+
+/* Cartões flutuantes: sombra mais escura no fundo escuro */
+.hero .flt { box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55); border-color: rgba(247, 242, 233, 0.5); }
+
+
+/* ── 3. SERVIÇOS ───────────────────────── */
+/* O cartão do catálogo usa o rosa-claro no lugar do bege */
+.bx-menta { background: var(--rosa); }
+.bx-menta .cat-item i { background: var(--creme); }
+
+
+/* ── 4. CTA FINAL ──────────────────────── */
+.cta { background: var(--noite); }
+.aurora-cta span:nth-child(1) { background: rgba(110, 123, 70, 0.6); }
+.aurora-cta span:nth-child(2) { background: rgba(90, 66, 49, 0.7); }
+.aurora-cta span:nth-child(3) { background: rgba(200, 138, 77, 0.25); }
+.cta .btn-creme       { background: var(--mel); color: var(--noite); }
+.cta .btn-creme:hover { background: #D69A5D; }
