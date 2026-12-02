@@ -286,7 +286,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 112px 0 72px;
+  padding: 112px 0 150px;   /* espaço embaixo para a onda */
   overflow: hidden;
   background: var(--creme);
 }
@@ -434,62 +434,6 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   position: relative;
   width: 100%;
   max-width: 340px;
-}
-
-/* Cartões flutuando ao redor do celular (aparecem só em telas largas) */
-.flt {
-  position: absolute;
-  z-index: 2;
-  display: none;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(250, 247, 239, 0.92);
-  border: 1px solid rgba(217, 207, 185, 0.8);
-  box-shadow: 0 24px 50px -24px rgba(15, 61, 46, 0.35);
-  backdrop-filter: blur(6px);
-  animation: boiar 7s ease-in-out infinite alternate;
-}
-.flt-1 { left: -230px; top: 30%; }
-.flt-2 { right: -150px; top: 14px; animation-delay: -3.5s; }
-@keyframes boiar {
-  from { transform: translateY(-8px); }
-  to   { transform: translateY(8px); }
-}
-.flt-ic {
-  width: 38px; height: 38px;
-  border-radius: 12px;
-  display: grid; place-items: center;
-  flex-shrink: 0;
-  color: var(--floresta);
-}
-.flt-ic-mel   { background: var(--mel-claro); }
-.flt-ic-menta { background: var(--menta); }
-.flt-sm { font-size: 12px; color: var(--tinta-suave); display: flex; align-items: center; gap: 6px; }
-.flt-b  { font-size: 14px; font-weight: 600; color: var(--tinta); white-space: nowrap; }
-.flt-bar {
-  margin-top: 7px;
-  height: 5px;
-  width: 150px;
-  border-radius: 5px;
-  background: var(--areia);
-  overflow: hidden;
-}
-.flt-bar i {
-  display: block;
-  height: 100%;
-  width: 78%;
-  border-radius: 5px;
-  background: linear-gradient(90deg, var(--musgo), var(--salvia));
-  transform-origin: left;
-  animation: encher 2.2s var(--suave) 1.4s both;
-}
-@keyframes encher { from { transform: scaleX(0); } }
-.dot-sm { width: 6px; height: 6px; }
-
-@media (min-width: 1280px) {
-  .flt { display: flex; }
 }
 
 .phone {
@@ -741,6 +685,13 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   width: 200%;
   max-width: none;      /* o reset limita svg a 100%; aqui precisa ser 200% */
   height: 100%;
+}
+/* Variação na base do topo: a mesma onda virada de cabeça para baixo */
+.onda-baixo {
+  top: auto;
+  bottom: -1px;
+  z-index: 1;
+  transform: scaleY(-1);
 }
 .onda-1 { fill: var(--creme); animation: rolar 26s linear infinite; }
 .onda-2 { fill: var(--creme); opacity: 0.45; animation: rolar 17s linear infinite reverse; }
@@ -1320,7 +1271,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 
 /* ── 13. RESPONSIVO ────────────────────── */
 @media (max-width: 900px) {
-  .hero { min-height: auto; padding: 104px 0 72px; }
+  .hero { min-height: auto; padding: 104px 0 120px; }
   .hero-inner { grid-template-columns: 1fr; gap: 56px; }
 
   .sobre { grid-template-columns: 1fr; gap: 40px; }

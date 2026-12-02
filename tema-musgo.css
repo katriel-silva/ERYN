@@ -85,8 +85,6 @@
 .hero .demo-tab[aria-selected="true"]    { background: var(--mel); color: var(--noite); }
 .hero .demo-caption                      { color: rgba(247, 242, 233, 0.55); }
 
-/* Cartões flutuantes: sombra mais escura no fundo escuro */
-.hero .flt { box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55); border-color: rgba(247, 242, 233, 0.5); }
 
 
 /* ── 3. SERVIÇOS ───────────────────────── */

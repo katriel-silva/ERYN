@@ -47,13 +47,13 @@
 
   <!-- Todo o visual está em styles.css -->
   <!--
-    ?v=4 no fim dos arquivos: "versão". Quando mudar o CSS ou o JS,
+    ?v=5 no fim dos arquivos: "versão". Quando mudar o CSS ou o JS,
     aumente esse número (v=4, v=5...) nos três arquivos. Assim o navegador
     e o GitHub Pages baixam o arquivo novo na hora, em vez de usar o antigo guardado.
   -->
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
   <!-- Tema musgo: troca as cores. Apague esta linha para voltar ao verde e creme. -->
-  <link rel="stylesheet" href="tema-musgo.css?v=4" />
+  <link rel="stylesheet" href="tema-musgo.css?v=5" />
 
   <!--
     DADOS ESTRUTURADOS (JSON-LD)
@@ -193,30 +193,6 @@
         <div class="hero-demo hero-fade" style="--d: .35s">
           <div class="phone-wrap">
 
-          <!--
-            CARTÕES FLUTUANTES (só no computador)
-            Ilustram resultados do dia a dia ao redor do celular.
-          -->
-          <div class="flt flt-1" aria-hidden="true">
-            <span class="flt-ic flt-ic-mel">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            </span>
-            <div>
-              <div class="flt-sm">Agenda de amanhã</div>
-              <div class="flt-b">7 de 9 horários marcados</div>
-              <div class="flt-bar"><i></i></div>
-            </div>
-          </div>
-          <div class="flt flt-2" aria-hidden="true">
-            <span class="flt-ic flt-ic-menta">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
-            </span>
-            <div>
-              <div class="flt-sm"><span class="dot-on dot-sm"></span> Site no ar</div>
-              <div class="flt-b">seunegocio.com.br</div>
-            </div>
-          </div>
-
           <div class="phone" aria-live="polite">
             <div class="phone-top">
               <div class="phone-av" id="demo-av" aria-hidden="true">B</div>
@@ -244,6 +220,12 @@
           <p class="demo-caption">Exemplo de atendimento automático</p>
         </div>
 
+      </div>
+
+      <!-- Onda na base do topo: faz a passagem suave do escuro para o claro -->
+      <div class="onda onda-baixo" aria-hidden="true">
+        <svg class="onda-1" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 0H2880V46C2640 86 2400 86 2160 46S1680 6 1440 46 960 86 720 46 240 6 0 46Z"/></svg>
+        <svg class="onda-2" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 0H2880V36C2640 76 2400 76 2160 36S1680 -4 1440 36 960 76 720 36 240 -4 0 36Z"/></svg>
       </div>
     </section>
 
@@ -625,6 +607,6 @@
   </footer>
 
   <!-- Toda a interatividade está em scripts.js (defer = roda depois do HTML carregar) -->
-  <script src="scripts.js?v=4" defer></script>
+  <script src="scripts.js?v=5" defer></script>
 </body>
 </html>
