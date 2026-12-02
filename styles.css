@@ -1361,6 +1361,11 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 
   .sec-sub { font-size: 17px; margin-bottom: 40px; }
 
+  /* A fonte Clash Display é larga: no celular o título usa 10% da largura
+     da tela e pode quebrar linha, para nunca cortar letras em telas estreitas */
+  .hero-title { font-size: clamp(34px, 10vw, 44px); }
+  .hero-title .ln { white-space: normal; }
+
   .hero-btns { flex-direction: column; }
   .hero-btns .btn,
   .hero-btns .btn-line { width: 100%; }
