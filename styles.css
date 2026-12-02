@@ -31,18 +31,6 @@
   --musgo:        #3B7558;  /* verde médio: números, ícones e detalhes no creme */
   --broto:        #1FAA59;  /* verde vivo: só em pontinhos de "online" e confirmações */
   --broto-claro:  #A8D5B8;  /* verde claro para texto de apoio no fundo escuro */
-  --eucalipto:    #1E5543;  /* verde intermediário: cartão escuro dentro da seção verde */
-  --salvia:       #9DBB9F;  /* verde acinzentado, calmo: manchas de fundo e detalhes */
-  --menta:        #D6E8D9;  /* verde bem claro: cartão e fundos suaves */
-
-  /* Mel: o único tom quente, usado com moderação para dar vida */
-  --mel:          #E3B866;
-  --mel-claro:    #F3E2B8;
-  --rosa:         #F0DCD3;  /* não usado nesta paleta; existe para a versão musgo */
-
-  /* Conversa do celular */
-  --chat-fundo:   #EFE8D8;  /* fundo da conversa */
-  --bolha-negocio:#D3E7D2;  /* balão de quem responde (o negócio) */
 
   /* Cremes */
   --creme:        #F3EEE2;  /* fundo principal */
@@ -131,9 +119,9 @@ button {
 /* Largura máxima do conteúdo */
 .wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 56px);
+  padding: 0 24px;
 }
 /* Layout em duas colunas: título à esquerda (fica parado enquanto
    a lista da direita rola) e conteúdo à direita. Vira uma coluna no celular. */
@@ -145,7 +133,7 @@ button {
 }
 .split-head {
   position: sticky;
-  top: 64px;
+  top: 112px;
 }
 .split-head .sec-sub { margin-bottom: 0; }
 
@@ -231,23 +219,31 @@ button {
 
 /* ── 4. NAVBAR E BOTÃO FLUTUANTE ───────── */
 
-/* Navbar transparente, só a logo.
-   position: absolute → fica no topo e rola junto com a página,
-   então nunca fica por cima do conteúdo. */
+/* Navbar transparente, só a logo */
 .nav {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 10;
-  max-width: 1440px;
-  height: 84px;
-  margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 56px);
+  z-index: 100;
+  height: 72px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
+  pointer-events: none;   /* não bloqueia cliques no conteúdo atrás */
 }
-.nav-logo { color: var(--floresta); }
+.nav-logo {
+  pointer-events: auto;
+  color: var(--floresta);
+  transition: color 0.35s;
+}
+/* Quando a logo está sobre uma seção escura, fica creme */
+.nav.on-dark .nav-logo { color: var(--creme); }
+
+@media (min-width: 1168px) {
+  /* Alinha a logo com a coluna do conteúdo em telas grandes */
+  .nav { padding: 0 calc((100vw - 1120px) / 2 + 24px); }
+}
 
 /* Botão flutuante do WhatsApp.
    Começa escondido e aparece quando a pessoa rola além do topo
@@ -286,56 +282,50 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 112px 0 150px;   /* espaço embaixo para a onda */
+  padding: 112px 0 72px;
   overflow: hidden;
   background: var(--creme);
 }
 
-/* AURORA: três manchas de cor desfocadas que se movem devagar.
-   Reaproveitada no CTA final com outras cores (.aurora-cta). */
-.aurora {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.aurora span {
+/* Duas manchas verdes bem suaves que flutuam devagar no fundo */
+.hero::before,
+.hero::after {
+  content: '';
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  will-change: transform;
+  filter: blur(70px);
+  pointer-events: none;
 }
-.aurora span:nth-child(1) {          /* sálvia, canto superior direito */
-  width: 620px; height: 620px;
-  right: -140px; top: -180px;
-  background: rgba(157, 187, 159, 0.55);
-  animation: deriva1 24s ease-in-out infinite alternate;
+.hero::before {
+  width: 560px;
+  height: 560px;
+  right: -120px;
+  top: -140px;
+  background: rgba(59, 117, 88, 0.20);
+  animation: flutuar 22s ease-in-out infinite alternate;
 }
-.aurora span:nth-child(2) {          /* menta, canto inferior esquerdo */
-  width: 520px; height: 520px;
-  left: -180px; bottom: -220px;
-  background: rgba(214, 232, 217, 0.95);
-  animation: deriva2 28s ease-in-out infinite alternate;
+.hero::after {
+  width: 420px;
+  height: 420px;
+  left: -160px;
+  bottom: -180px;
+  background: rgba(168, 213, 184, 0.35);
+  animation: flutuar 26s ease-in-out infinite alternate-reverse;
 }
-.aurora span:nth-child(3) {          /* mel, bem fraquinho, no meio */
-  width: 380px; height: 380px;
-  left: 38%; top: 46%;
-  background: rgba(243, 226, 184, 0.7);
-  animation: deriva3 32s ease-in-out infinite alternate;
+@keyframes flutuar {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-60px, 50px) scale(1.12); }
 }
-@keyframes deriva1 { to { transform: translate(-90px, 70px) scale(1.12); } }
-@keyframes deriva2 { to { transform: translate(110px, -60px) scale(1.08); } }
-@keyframes deriva3 { to { transform: translate(-120px, -90px) scale(1.2); } }
 
 .hero-inner {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1440px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 56px);
+  padding: 0 24px;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.25fr 0.75fr;
   gap: 56px;
   align-items: center;
 }
@@ -344,7 +334,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 .hero-title {
   font-family: var(--f-titulo);
   font-weight: 600;
-  font-size: clamp(40px, 5.2vw, 82px);
+  font-size: clamp(40px, 5.4vw, 80px);
   line-height: 1.0;
   letter-spacing: -0.02em;
   color: var(--floresta);
@@ -429,17 +419,10 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   align-items: center;
 }
 
-/* Embrulho do celular: referência para os cartões flutuantes */
-.phone-wrap {
-  position: relative;
-  width: 100%;
-  max-width: 340px;
-}
-
 .phone {
   position: relative;
   width: 100%;
-  max-width: 340px;
+  max-width: 330px;
   border-radius: 40px;
   padding: 10px;
   background: var(--floresta);
@@ -485,7 +468,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   border-radius: 0 0 30px 30px;
   background:
     radial-gradient(circle at 1px 1px, rgba(15, 61, 46, 0.06) 1px, transparent 0) 0 0 / 18px 18px,
-    var(--chat-fundo);
+    #EFE8D8;
 }
 
 /* Balões de mensagem */
@@ -499,7 +482,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   animation: msgEntra 0.4s var(--suave) both;
 }
 .msg-cliente { align-self: flex-start; background: #FFFDF8; border-bottom-left-radius: 4px; }
-.msg-negocio { align-self: flex-end;   background: var(--bolha-negocio); border-bottom-right-radius: 4px; }
+.msg-negocio { align-self: flex-end;   background: #D3E7D2; border-bottom-right-radius: 4px; }
 
 .msg-hora {
   display: block;
@@ -534,7 +517,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   padding: 12px 14px;
   border-radius: 14px;
   border-bottom-right-radius: 4px;
-  background: var(--bolha-negocio);
+  background: #D3E7D2;
   animation: msgEntra 0.3s var(--suave) both;
 }
 .typing.cliente { align-self: flex-start; background: #FFFDF8; border-radius: 14px; border-bottom-left-radius: 4px; }
@@ -662,329 +645,55 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 }
 
 
-/* ── 7. ONDA E SERVIÇOS ───────────────── */
-
-/* Movimento contínuo para a esquerda (usado pela onda) */
-@keyframes rolar { to { transform: translateX(-50%); } }
-
-/* Onda creme no topo da seção verde (duas camadas deslizando) */
-.sec-onda { position: relative; padding-top: 160px; }
-.onda {
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 90px;
-  overflow: hidden;
-  pointer-events: none;
-}
-.onda svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  max-width: none;      /* o reset limita svg a 100%; aqui precisa ser 200% */
-  height: 100%;
-}
-/* Variação na base do topo: a mesma onda virada de cabeça para baixo */
-.onda-baixo {
-  top: auto;
-  bottom: -1px;
-  z-index: 1;
-  transform: scaleY(-1);
-}
-.onda-1 { fill: var(--creme); animation: rolar 26s linear infinite; }
-.onda-2 { fill: var(--creme); opacity: 0.45; animation: rolar 17s linear infinite reverse; }
-
-/* Mosaico de serviços: 12 colunas, cartões de larguras diferentes */
-.bento {
+/* ── 7. SERVIÇOS ───────────────────────── */
+.srv-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 20px;
-}
-.bx {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  min-height: 480px;
-  padding: clamp(26px, 3vw, 40px);
-  border-radius: 28px;
-  overflow: hidden;
-  color: var(--tinta);
-  transition: transform 0.5s var(--suave);
-}
-.bx:hover { transform: translateY(-4px); }
-.bx:nth-child(1), .bx:nth-child(4) { grid-column: span 7; }
-.bx:nth-child(2), .bx:nth-child(3) { grid-column: span 5; }
-
-.bx-creme     { background: var(--creme); }
-.bx-mel       { background: var(--mel-claro); }
-.bx-menta     { background: var(--menta); }
-.bx-eucalipto { background: var(--eucalipto); color: var(--creme); }
-
-.bx-title {
-  font-family: var(--f-titulo);
-  font-weight: 600;
-  font-size: clamp(24px, 2.2vw, 30px);
-  line-height: 1.12;
-  color: var(--floresta);
-  margin-bottom: 12px;
-  max-width: 20ch;
-}
-.bx-eucalipto .bx-title { color: var(--creme); }
-.bx-desc { color: var(--tinta-suave); max-width: 46ch; margin-bottom: 12px; }
-.bx-pra  { font-size: 14px; font-weight: 500; color: var(--musgo); max-width: 46ch; }
-.bx-eucalipto .bx-desc { color: var(--creme-suave); }
-.bx-eucalipto .bx-pra  { color: var(--broto-claro); }
-
-/* Área da mini animação. Tudo começa pausado e só roda
-   quando o cartão está na tela (.bx.ativo, vem do JS). */
-.bx-art { position: relative; }
-.bx-art,
-.bx-art * { animation-play-state: paused !important; }
-.bx.ativo .bx-art,
-.bx.ativo .bx-art * { animation-play-state: running !important; }
-
-/* ── Mini animação 1: navegador montando o site (ciclo de 7s) ── */
-.br {
-  max-width: 520px;
-  border-radius: 16px;
-  background: #fff;
-  border: 1px solid var(--linha);
-  box-shadow: 0 30px 50px -34px rgba(15, 61, 46, 0.45);
-  overflow: hidden;
-}
-.br-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  background: var(--creme-claro);
-  border-bottom: 1px solid #EEE7D8;
-}
-.br-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--linha); }
-.br-bar span {
-  margin-left: 10px;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 12px;
-  color: var(--tinta-suave);
-}
-.br-body { padding: 16px; display: grid; gap: 10px; }
-.br-hero {
-  height: 74px;
-  border-radius: 10px;
-  background: linear-gradient(120deg, var(--floresta), var(--musgo));
-  padding: 16px;
-  display: grid;
-  align-content: center;
-  gap: 7px;
-}
-.br-hero b { display: block; height: 8px; border-radius: 4px; background: rgba(243, 238, 226, 0.85); width: 55%; }
-.br-hero b + b { width: 35%; opacity: 0.6; }
-.br-l  { height: 8px; border-radius: 4px; background: var(--areia); }
-.br-l1 { width: 82%; }
-.br-l2 { width: 64%; }
-.br-btn {
-  display: inline-block;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: #25D366;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-}
-.br-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.br-cards span { height: 46px; border-radius: 9px; background: var(--menta); }
-.br-cards span:nth-child(2) { background: var(--mel-claro); }
-
-/* Cada peça "surge" em sequência; todas usam o mesmo ciclo de 7s */
-.br-hero, .br-l1, .br-l2, .br-row, .br-cards span {
-  animation: montar 7s var(--suave) infinite both;
-}
-.br-hero      { animation-delay: 0.2s; }
-.br-l1        { animation-delay: 0.5s; }
-.br-l2        { animation-delay: 0.7s; }
-.br-row       { animation-delay: 0.95s; }
-.br-cards span:nth-child(1) { animation-delay: 1.2s; }
-.br-cards span:nth-child(2) { animation-delay: 1.35s; }
-.br-cards span:nth-child(3) { animation-delay: 1.5s; }
-@keyframes montar {
-  0%        { opacity: 0; transform: translateY(10px); }
-  10%, 86%  { opacity: 1; transform: none; }
-  96%, 100% { opacity: 0; transform: none; }
-}
-.br-btn { animation: chamar 7s ease-in-out 1.2s infinite; }
-@keyframes chamar {
-  0%, 20%, 40%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-  30%                { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0.18); }
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgba(243, 238, 226, 0.14);
 }
 
-/* ── Mini animação 2: horário sendo marcado (ciclo de 6s) ── */
-.ag-dia { font-size: 13px; font-weight: 600; color: var(--tinta-suave); margin-bottom: 10px; }
-.ag-grade {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 360px;
+.srv {
+  padding: 40px 40px 44px 0;
+  border-bottom: 1px solid rgba(243, 238, 226, 0.14);
 }
-.ag {
-  padding: 12px 0;
-  text-align: center;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid color-mix(in srgb, var(--mel) 55%, transparent);
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--floresta);
-}
-.ag-ocupado {
-  color: rgba(24, 38, 31, 0.35);
-  background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--mel) 25%, transparent) 6px 8px);
-  text-decoration: line-through;
-}
-.ag-alvo { animation: marcar 6s var(--suave) infinite; }
-@keyframes marcar {
-  0%, 22%  { background: rgba(255, 255, 255, 0.75); color: var(--floresta); transform: none; border-color: color-mix(in srgb, var(--mel) 55%, transparent); }
-  30%      { transform: scale(0.94); }
-  38%, 88% { background: var(--floresta); color: var(--creme); transform: none; border-color: var(--floresta); }
-  100%     { background: rgba(255, 255, 255, 0.75); color: var(--floresta); }
-}
-.ag-ok {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: var(--floresta);
-  color: var(--creme);
-  font-size: 13px;
-  font-weight: 500;
-  animation: surgir 6s var(--suave) infinite;
-}
-@keyframes surgir {
-  0%, 40%   { opacity: 0; transform: translateY(10px); }
-  50%, 86%  { opacity: 1; transform: none; }
-  96%, 100% { opacity: 0; }
+/* Coluna da direita: divisória à esquerda e espaço interno */
+.srv:nth-child(even) {
+  padding-left: 40px;
+  padding-right: 0;
+  border-left: 1px solid rgba(243, 238, 226, 0.14);
 }
 
-/* ── Mini animação 3: produto indo para o pedido (ciclo de 6s) ── */
-.cat-grade {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 360px;
-}
-.cat-item {
-  position: relative;
-  padding: 8px 8px 12px;
+.srv-ic {
+  width: 48px;
+  height: 48px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.8);
-}
-.cat-foto { display: block; height: 72px; border-radius: 10px; margin-bottom: 8px; }
-.cf1 { background: linear-gradient(160deg, var(--mel-claro), var(--mel)); }
-.cf2 { background: linear-gradient(160deg, var(--salvia), var(--musgo)); }
-.cf3 { background: linear-gradient(160deg, var(--areia), var(--linha)); }
-.cat-item b { display: block; height: 7px; width: 55%; border-radius: 4px; background: var(--areia); }
-.cat-item i {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
   display: grid;
   place-items: center;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 15px;
-  background: var(--menta);
-  color: var(--floresta);
-}
-.cat-alvo { animation: escolher 6s var(--suave) infinite; }
-.cat-alvo i { animation: botaoMais 6s var(--suave) infinite; }
-@keyframes escolher {
-  0%, 18%  { transform: none; box-shadow: none; }
-  26%, 86% { transform: translateY(-6px); box-shadow: 0 16px 30px -18px rgba(15, 61, 46, 0.5); }
-  100%     { transform: none; }
-}
-@keyframes botaoMais {
-  0%, 22%  { background: var(--menta); color: var(--floresta); }
-  28%, 86% { background: var(--floresta); color: var(--creme); }
-}
-.cat-pedido {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: #25D366;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  animation: surgir 6s var(--suave) infinite;
-}
-
-/* ── Mini animação 4: mensagem percorrendo o fluxo (ciclo de 6s) ── */
-.art-flow {
-  display: flex;
-  align-items: center;
-}
-.fl-no {
-  flex-shrink: 0;
-  padding: 11px 14px;
-  border-radius: 14px;
+  margin-bottom: 22px;
   background: rgba(243, 238, 226, 0.08);
-  border: 1px solid rgba(243, 238, 226, 0.16);
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--creme);
-  white-space: nowrap;
+  color: var(--broto-claro);
+  transition: background 0.3s, transform 0.4s var(--suave);
 }
-.fl-in   { animation: acender 6s ease infinite; }
-.fl-meio { animation: acender 6s ease 1.3s infinite; background: color-mix(in srgb, var(--mel) 14%, transparent); border-color: color-mix(in srgb, var(--mel) 40%, transparent); }
-.fl-saidas { display: grid; gap: 8px; }
-.fl-s1 { animation: acender 6s ease 2.6s infinite; }
-.fl-s2 { animation: acender 6s ease 2.8s infinite; }
-.fl-s3 { animation: acender 6s ease 3.0s infinite; }
-@keyframes acender {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--broto-claro) 0%, transparent); }
-  8%, 30%  { box-shadow: 0 0 0 4px color-mix(in srgb, var(--broto-claro) 22%, transparent); background: color-mix(in srgb, var(--broto-claro) 22%, transparent); }
+.srv:hover .srv-ic { background: rgba(243, 238, 226, 0.14); transform: translateY(-3px); }
+
+.srv-title {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.srv-desc {
+  color: var(--creme-suave);
+  margin-bottom: 16px;
+  max-width: 44ch;
+}
+.srv-pra {
+  font-size: 14px;
+  color: var(--broto-claro);
+  max-width: 44ch;
 }
 
-/* Cabo entre os blocos, com uma bolinha cor de mel viajando por ele */
-.fl-cabo {
-  position: relative;
-  flex: 1 1 24px;
-  min-width: 24px;
-  height: 2px;
-  background: rgba(243, 238, 226, 0.2);
-}
-.fl-cabo span {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  margin-top: -4px;
-  border-radius: 50%;
-  background: var(--mel);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--mel) 80%, transparent);
-  opacity: 0;
-  animation: viajar 6s ease-in-out infinite;
-}
-.fl-meio + .fl-cabo span { animation-delay: 1.3s; }
-@keyframes viajar {
-  0%        { left: 0; opacity: 0; }
-  3%        { opacity: 1; }
-  18%       { left: calc(100% - 8px); opacity: 1; }
-  22%, 100% { left: calc(100% - 8px); opacity: 0; }
-}
 
 /* ── 8. COMO FUNCIONA ──────────────────────
    A linha cinza (::before) é o trilho.
@@ -1192,10 +901,20 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   color: var(--creme);
   overflow: hidden;
 }
-/* No CTA a aurora usa tons verdes e mel mais fortes, sobre o verde escuro */
-.aurora-cta span:nth-child(1) { background: rgba(59, 117, 88, 0.7); }
-.aurora-cta span:nth-child(2) { background: rgba(30, 85, 67, 0.9); }
-.aurora-cta span:nth-child(3) { background: color-mix(in srgb, var(--mel) 22%, transparent); }
+/* Brilho verde suave subindo do fundo */
+.cta::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -320px;
+  width: 900px;
+  height: 520px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(59, 117, 88, 0.55);
+  filter: blur(90px);
+  pointer-events: none;
+}
 .cta-inner { position: relative; text-align: center; }
 
 .cta-title {
@@ -1271,51 +990,21 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 
 /* ── 13. RESPONSIVO ────────────────────── */
 @media (max-width: 900px) {
-  .hero { min-height: auto; padding: 104px 0 120px; }
+  .hero { min-height: auto; padding: 104px 0 72px; }
   .hero-inner { grid-template-columns: 1fr; gap: 56px; }
 
   .sobre { grid-template-columns: 1fr; gap: 40px; }
 
   .split { grid-template-columns: 1fr; gap: 40px; }
   .split-head { position: static; }
-
-  /* Mosaico: duas colunas iguais em telas médias */
-  .bx:nth-child(n) { grid-column: span 6; }
-}
-
-@media (max-width: 720px) {
-  /* Mosaico: uma coluna no celular */
-  .bento { gap: 14px; }
-  .bx:nth-child(n) { grid-column: 1 / -1; min-height: 0; }
-
-  /* Fluxo de automação vira vertical no celular */
-  .art-flow { flex-direction: column; align-items: stretch; }
-  .fl-no { text-align: center; }
-  .fl-cabo { flex: none; width: 2px; height: 22px; min-width: 0; margin: 0 auto; }
-  .fl-cabo span { left: 50%; top: 0; margin: 0 0 0 -4px; animation-name: viajarV; }
-  .fl-saidas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fl-s { padding: 10px 6px; font-size: 12.5px; white-space: normal; }
-
-  .sec-onda { padding-top: 110px; }
-  .onda { height: 56px; }
-}
-@keyframes viajarV {
-  0%        { top: 0; opacity: 0; }
-  3%        { opacity: 1; }
-  18%       { top: calc(100% - 8px); opacity: 1; }
-  22%, 100% { top: calc(100% - 8px); opacity: 0; }
 }
 
 @media (max-width: 720px) {
   .sec { padding: 80px 0; }
-  .nav { height: 68px; }
+  .wrap, .hero-inner { padding: 0 20px; }
+  .nav { padding: 0 20px; height: 64px; }
 
   .sec-sub { font-size: 17px; margin-bottom: 40px; }
-
-  /* A fonte Clash Display é larga: no celular o título usa 10% da largura
-     da tela e pode quebrar linha, para nunca cortar letras em telas estreitas */
-  .hero-title { font-size: clamp(34px, 10vw, 44px); }
-  .hero-title .ln { white-space: normal; }
 
   .hero-btns { flex-direction: column; }
   .hero-btns .btn,
@@ -1347,6 +1036,11 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   }
   .par-eryn::before { left: 14px; top: 16px; }
 
+  /* Serviços em uma coluna */
+  .srv-grid { grid-template-columns: 1fr; }
+  .srv,
+  .srv:nth-child(even) { padding: 32px 0; border-left: 0; }
+  .srv-title { font-size: 23px; }
 
   .passo { gap: 18px; padding-bottom: 40px; }
   .passo-title { font-size: 21px; }
@@ -1381,7 +1075,4 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
-  /* Mini animações e onda: mostram o estado parado, tudo visível */
-  .bx-art *,
-  .onda svg { animation: none !important; }
 }
