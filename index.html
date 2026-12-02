@@ -75,7 +75,7 @@
       "addressCountry": "BR"
     },
     "areaServed": "BR",
-    "sameAs": ["https://www.instagram.com/eryn.consultoria"],
+    "sameAs": ["https://www.instagram.com/eryn.tecnologia"],
     "founder": [
       { "@type": "Person", "name": "Katriel Alves da Silva" },
       { "@type": "Person", "name": "João Pedro Martins" }
@@ -89,28 +89,14 @@
     LOGO ERYN (desenho único, reaproveitado)
     O desenho fica definido uma vez aqui como <symbol>.
     Onde a logo aparece, usamos <use href="#logo-eryn">.
-    stroke="currentColor" → a logo pega a cor do texto do elemento pai,
+    fill="currentColor" → a logo pega a cor do texto do elemento pai,
     então dá pra deixar verde ou creme só mudando "color" no CSS.
+    Fonte da logo: Unbounded ExtraBold (Google Fonts), letras convertidas em contorno.
   -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="logo-eryn" viewBox="-3 -2 256 78" fill="none" stroke="currentColor" stroke-linecap="square">
-      <!-- E -->
-      <line x1="0" y1="0" x2="0" y2="72" stroke-width="5"/>
-      <line x1="0" y1="0" x2="42" y2="0" stroke-width="2"/>
-      <line x1="0" y1="36" x2="30" y2="36" stroke-width="2"/>
-      <line x1="0" y1="72" x2="42" y2="72" stroke-width="2"/>
-      <!-- R -->
-      <line x1="60" y1="0" x2="60" y2="72" stroke-width="5"/>
-      <path d="M 60,0 L 92,0 C 106,0 108,9 108,20 C 108,31 100,38 60,38" stroke-width="2.5"/>
-      <line x1="70" y1="38" x2="107" y2="72" stroke-width="3"/>
-      <!-- Y -->
-      <line x1="126" y1="0" x2="153" y2="42" stroke-width="3"/>
-      <line x1="180" y1="0" x2="153" y2="42" stroke-width="3"/>
-      <line x1="153" y1="42" x2="153" y2="72" stroke-width="5"/>
-      <!-- N -->
-      <line x1="198" y1="0" x2="198" y2="72" stroke-width="5"/>
-      <line x1="198" y1="0" x2="248" y2="72" stroke-width="2"/>
-      <line x1="248" y1="0" x2="248" y2="72" stroke-width="5"/>
+    <symbol id="logo-eryn" viewBox="43.6 0 3421.0 750">
+      <!-- "ERYN" em Unbounded ExtraBold (800), convertido em contorno: não depende da fonte carregar -->
+      <path fill="currentColor" d="M719.7994384765625 292.8004150390625V457.1995849609375H162.99993896484375V292.8004150390625ZM321.99884033203125 375.0 274.5987548828125 665.20068359375 183.59918212890625 564.0010986328125H755.1993408203125V750.0H43.6002197265625L99.60028076171875 375.0L43.6002197265625 0.0H750.1993408203125V185.9989013671875H183.59918212890625L274.5987548828125 84.79931640625ZM1008.5992431640625 324.40020751953125H1271.1998901367188Q1314.8002319335938 324.40020751953125 1339.3004455566406 304.00006103515625Q1363.8006591796875 283.59991455078125 1363.8006591796875 245.99969482421875Q1363.8006591796875 208.199462890625 1339.3004455566406 187.89932250976562Q1314.8002319335938 167.59918212890625 1271.1998901367188 167.59918212890625H975.9994506835938L1080.5987548828125 59.99969482421875V750.0H847.80029296875V0.0H1305.5995483398438Q1393.3994140625 0.0 1459.29931640625 30.89996337890625Q1525.19921875 61.7999267578125 1561.899169921875 116.69985961914062Q1598.59912109375 171.59979248046875 1598.59912109375 245.99969482421875Q1598.59912109375 318.39959716796875 1561.899169921875 373.69952392578125Q1525.19921875 428.99945068359375 1459.29931640625 459.4994201660156Q1393.3994140625 489.9993896484375 1305.5995483398438 489.9993896484375H1008.5992431640625ZM1108.5999755859375 399.0H1367.598388671875L1626.3989868164062 750.0H1358.8006591796875ZM1980.000244140625 750.0V382.400146484375H2212.7987060546875V750.0ZM1629.2001953125 0.0H1885.3985595703125L2145.7992553710938 333.60076904296875H2045.9996948242188L2305.6004028320312 0.0H2561.7987670898438L2171.198974609375 499.39959716796875L2020.7999877929688 501.99957275390625ZM3305.80029296875 583.601318359375 3239.00048828125 598.4011840820312V0.0H3464.5989990234375V750.0H3172.6008911132812L2769.7990112304688 152.3988037109375L2836.3988037109375 137.59893798828125V750.0H2610.80029296875V0.0H2911.5983276367188Z"/>
     </symbol>
 
     <!-- Ícone do WhatsApp, reaproveitado nos botões -->
@@ -139,7 +125,7 @@
   -->
   <nav class="nav" id="nav">
     <a href="#inicio" class="nav-logo" aria-label="Eryn, voltar ao início">
-      <svg width="74" height="23" aria-hidden="true"><use href="#logo-eryn"/></svg>
+      <svg width="100" height="22" aria-hidden="true"><use href="#logo-eryn"/></svg>
     </a>
   </nav>
 
@@ -723,13 +709,13 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-marca">
-        <svg width="68" height="21" aria-hidden="true"><use href="#logo-eryn"/></svg>
+        <svg width="91" height="20" aria-hidden="true"><use href="#logo-eryn"/></svg>
         <p>Sites, automações e sistemas sob medida para empresas de todos os tamanhos. Francisco Beltrão, PR.</p>
       </div>
 
       <ul class="footer-links">
         <li><a href="https://wa.me/5546988224523" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-        <li><a href="https://www.instagram.com/eryn.consultoria" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.instagram.com/eryn.tecnologia" target="_blank" rel="noopener noreferrer">Instagram</a></li>
         <li><a href="mailto:erynconsultoria@gmail.com">E-mail</a></li>
       </ul>
     </div>
