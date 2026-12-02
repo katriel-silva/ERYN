@@ -836,19 +836,19 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   text-align: center;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(227, 184, 102, 0.55);
+  border: 1px solid color-mix(in srgb, var(--mel) 55%, transparent);
   font-weight: 600;
   font-size: 14px;
   color: var(--floresta);
 }
 .ag-ocupado {
   color: rgba(24, 38, 31, 0.35);
-  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(227, 184, 102, 0.25) 6px 8px);
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--mel) 25%, transparent) 6px 8px);
   text-decoration: line-through;
 }
 .ag-alvo { animation: marcar 6s var(--suave) infinite; }
 @keyframes marcar {
-  0%, 22%  { background: rgba(255, 255, 255, 0.75); color: var(--floresta); transform: none; border-color: rgba(227, 184, 102, 0.55); }
+  0%, 22%  { background: rgba(255, 255, 255, 0.75); color: var(--floresta); transform: none; border-color: color-mix(in srgb, var(--mel) 55%, transparent); }
   30%      { transform: scale(0.94); }
   38%, 88% { background: var(--floresta); color: var(--creme); transform: none; border-color: var(--floresta); }
   100%     { background: rgba(255, 255, 255, 0.75); color: var(--floresta); }
@@ -888,7 +888,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 .cat-foto { display: block; height: 72px; border-radius: 10px; margin-bottom: 8px; }
 .cf1 { background: linear-gradient(160deg, var(--mel-claro), var(--mel)); }
 .cf2 { background: linear-gradient(160deg, var(--salvia), var(--musgo)); }
-.cf3 { background: linear-gradient(160deg, #EADBCB, #CDB79E); }
+.cf3 { background: linear-gradient(160deg, var(--areia), var(--linha)); }
 .cat-item b { display: block; height: 7px; width: 55%; border-radius: 4px; background: var(--areia); }
 .cat-item i {
   position: absolute;
@@ -947,14 +947,14 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   white-space: nowrap;
 }
 .fl-in   { animation: acender 6s ease infinite; }
-.fl-meio { animation: acender 6s ease 1.3s infinite; background: rgba(227, 184, 102, 0.14); border-color: rgba(227, 184, 102, 0.4); }
+.fl-meio { animation: acender 6s ease 1.3s infinite; background: color-mix(in srgb, var(--mel) 14%, transparent); border-color: color-mix(in srgb, var(--mel) 40%, transparent); }
 .fl-saidas { display: grid; gap: 8px; }
 .fl-s1 { animation: acender 6s ease 2.6s infinite; }
 .fl-s2 { animation: acender 6s ease 2.8s infinite; }
 .fl-s3 { animation: acender 6s ease 3.0s infinite; }
 @keyframes acender {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 213, 184, 0); }
-  8%, 30%  { box-shadow: 0 0 0 4px rgba(168, 213, 184, 0.22); background: rgba(168, 213, 184, 0.22); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--broto-claro) 0%, transparent); }
+  8%, 30%  { box-shadow: 0 0 0 4px color-mix(in srgb, var(--broto-claro) 22%, transparent); background: color-mix(in srgb, var(--broto-claro) 22%, transparent); }
 }
 
 /* Cabo entre os blocos, com uma bolinha cor de mel viajando por ele */
@@ -974,7 +974,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   margin-top: -4px;
   border-radius: 50%;
   background: var(--mel);
-  box-shadow: 0 0 10px rgba(227, 184, 102, 0.8);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--mel) 80%, transparent);
   opacity: 0;
   animation: viajar 6s ease-in-out infinite;
 }
@@ -1195,7 +1195,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 /* No CTA a aurora usa tons verdes e mel mais fortes, sobre o verde escuro */
 .aurora-cta span:nth-child(1) { background: rgba(59, 117, 88, 0.7); }
 .aurora-cta span:nth-child(2) { background: rgba(30, 85, 67, 0.9); }
-.aurora-cta span:nth-child(3) { background: rgba(227, 184, 102, 0.22); }
+.aurora-cta span:nth-child(3) { background: color-mix(in srgb, var(--mel) 22%, transparent); }
 .cta-inner { position: relative; text-align: center; }
 
 .cta-title {

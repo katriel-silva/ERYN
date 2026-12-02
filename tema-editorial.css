@@ -1,0 +1,104 @@
+/* ════════════════════════════════════════
+   ERYN — TEMA EDITORIAL
+   tema-editorial.css
+
+   Sofisticada: verde-floresta profundo, esmeralda, dourado discreto, creme claro e quase preto.
+
+   Como usar: no index.html, logo DEPOIS da linha do styles.css, coloque:
+     <link rel="stylesheet" href="tema-editorial.css?v=7" />
+   Só um tema por vez. Sem nenhum tema, o site usa o verde e creme do styles.css.
+
+   O topo (hero) e o CTA final ficam escuros, com o botão principal
+   na cor de destaque da paleta.
+════════════════════════════════════════ */
+
+
+/* ── 1. CORES ──────────────────────────────
+   Os mesmos nomes de variável do styles.css, com valores novos.
+─────────────────────────────────────────── */
+:root {
+  --floresta:     #0B3D2E;  /* cor principal escura: títulos, botões, seção de serviços */
+  --floresta-2:   #14513D;  /* hover dos botões */
+  --floresta-3:   #06241B;  /* rodapé */
+  --musgo:        #2D6A4F;  /* tom médio: ícones, números, detalhes */
+  --broto:        #52B788;  /* pontinho "online" e confirmações */
+  --broto-claro:  #E3CD7E;  /* texto de apoio no fundo escuro */
+  --eucalipto:    #1E1E1E;  /* cartão escuro dos serviços */
+  --salvia:       #8FB9A0;
+  --menta:        #E7EFE9;
+
+  --mel:          #D4AF37;  /* cor de destaque */
+  --mel-claro:    #F1E4B8;  /* destaque claro: cartão do agendamento */
+  --rosa:         #F2E9E4;  /* cartão do catálogo */
+
+  --creme:        #F8F3EF;  /* fundo principal */
+  --creme-claro:  #FCFAF8;
+  --areia:        #F2E9E4;  /* fundo alternativo */
+  --linha:        #E3D6CD;  /* bordas */
+
+  --tinta:        #1E1E1E;  /* texto principal */
+  --tinta-suave:  #5B5651;  /* texto secundário */
+  --creme-suave:  color-mix(in srgb, #F8F3EF 72%, transparent);
+
+  --chat-fundo:    #EFE8E2;
+  --bolha-negocio: #DCEBE2;
+
+  /* Só dos temas: fundo do topo/CTA, moldura do celular e botão de destaque */
+  --noite:        #072A1F;
+  --moldura:      #0F4434;
+  --botao:        #D4AF37;
+  --botao-hover:  #E0BF52;
+  --botao-tinta:  #1E1E1E;
+}
+
+
+/* ── 2. TOPO ESCURO ────────────────────── */
+.hero { background: var(--noite); }
+
+/* Aurora: três manchas de cor se movendo devagar sobre o escuro */
+.hero .aurora span:nth-child(1) { background: rgba(45, 106, 79, 0.6); }
+.hero .aurora span:nth-child(2) { background: rgba(11, 61, 46, 0.9); }
+.hero .aurora span:nth-child(3) { background: rgba(212, 175, 55, 0.16); }
+
+.nav-logo                { color: var(--creme); }
+.hero-title              { color: var(--creme); }
+.hero-lead               { color: color-mix(in srgb, var(--creme) 76%, transparent); }
+.hero-note               { color: color-mix(in srgb, var(--creme) 64%, transparent); }
+
+/* Botão principal na cor de destaque, para chamar atenção no escuro */
+.hero .btn               { background: var(--botao); color: var(--botao-tinta); }
+.hero .btn:hover         { background: var(--botao-hover); }
+.hero .btn-line          { border-color: color-mix(in srgb, var(--creme) 28%, transparent); color: var(--creme); }
+.hero .btn-line:hover    { border-color: var(--creme); background: color-mix(in srgb, var(--creme) 6%, transparent); }
+
+/* Celular: moldura um pouco mais clara que o fundo, com borda sutil */
+.hero .phone {
+  background: var(--moldura);
+  box-shadow:
+    0 40px 80px -30px rgba(0, 0, 0, 0.6),
+    0 0 0 1px color-mix(in srgb, var(--creme) 8%, transparent);
+}
+
+/* Abas de exemplo sobre o escuro */
+.hero .demo-tabs {
+  background: color-mix(in srgb, var(--creme) 6%, transparent);
+  border-color: color-mix(in srgb, var(--creme) 14%, transparent);
+}
+.hero .demo-tab                          { color: color-mix(in srgb, var(--creme) 70%, transparent); }
+.hero .demo-tab:hover                    { color: var(--creme); }
+.hero .demo-tab[aria-selected="true"]    { background: var(--botao); color: var(--botao-tinta); }
+.hero .demo-caption                      { color: color-mix(in srgb, var(--creme) 55%, transparent); }
+
+
+/* ── 3. SERVIÇOS ───────────────────────── */
+.bx-menta { background: var(--rosa); }
+.bx-menta .cat-item i { background: var(--creme); }
+
+
+/* ── 4. CTA FINAL ──────────────────────── */
+.cta { background: var(--noite); }
+.aurora-cta span:nth-child(1) { background: rgba(45, 106, 79, 0.6); }
+.aurora-cta span:nth-child(2) { background: rgba(11, 61, 46, 0.9); }
+.aurora-cta span:nth-child(3) { background: rgba(212, 175, 55, 0.16); }
+.cta .btn-creme       { background: var(--botao); color: var(--botao-tinta); }
+.cta .btn-creme:hover { background: var(--botao-hover); }
