@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Configurações básicas do documento -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eryn — Sites, agendamento e automações | Francisco Beltrão, PR</title>
+  <meta name="description" content="A Eryn cria sites, agendamento online, catálogos com pedido pelo WhatsApp e automações e sistemas sob medida para empresas de todos os tamanhos. Presencial em Francisco Beltrão e região, online para todo o Brasil." />
+  <link rel="canonical" href="https://eryn.com.br/" />
+  <meta name="theme-color" content="#F3EEE2" />
+
+  <!--
+    DETECTA JAVASCRIPT
+    Adiciona a classe "js" ao <html> logo no início.
+    O CSS só esconde os elementos animados (.reveal) quando "js" existe,
+    então se o JS falhar a página aparece inteira normalmente.
+  -->
+  <script>document.documentElement.className += ' js';</script>
+
+  <!-- FAVICON — ícone da aba do navegador -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!--
+    OPEN GRAPH / REDES SOCIAIS
+    Define a prévia do link no WhatsApp, Instagram etc.
+    A imagem og-image.png (1200x630) fica na raiz do repositório.
+  -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Eryn Consultoria & Tecnologia" />
+  <meta property="og:title" content="Eryn — Sites, agendamento e automações" />
+  <meta property="og:description" content="Menos tempo no WhatsApp, mais tempo no seu negócio. Sites, automações e sistemas sob medida, do comércio do bairro à empresa com vários setores." />
+  <meta property="og:url" content="https://eryn.com.br/" />
+  <meta property="og:image" content="https://eryn.com.br/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!--
+    FONTES
+    Clash Display → títulos (fonte da marca)
+    Inter         → textos corridos
+  -->
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Todo o visual está em styles.css -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!--
+    DADOS ESTRUTURADOS (JSON-LD)
+    Ajuda o Google a entender que a Eryn é um negócio local.
+    Se os sócios mudarem, atualize a lista "founder" aqui também.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Eryn Consultoria & Tecnologia",
+    "description": "Sites, agendamento online, catálogos com pedido pelo WhatsApp, automações e sistemas sob medida para empresas de todos os tamanhos.",
+    "url": "https://eryn.com.br/",
+    "email": "erynconsultoria@gmail.com",
+    "telephone": "+5546988224523",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Francisco Beltrão",
+      "addressRegion": "PR",
+      "addressCountry": "BR"
+    },
+    "areaServed": "BR",
+    "sameAs": ["https://www.instagram.com/eryn.consultoria"],
+    "founder": [
+      { "@type": "Person", "name": "Katriel Alves da Silva" },
+      { "@type": "Person", "name": "João Pedro Martins" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!--
+    LOGO ERYN (desenho único, reaproveitado)
+    O desenho fica definido uma vez aqui como <symbol>.
+    Onde a logo aparece, usamos <use href="#logo-eryn">.
+    stroke="currentColor" → a logo pega a cor do texto do elemento pai,
+    então dá pra deixar verde ou creme só mudando "color" no CSS.
+  -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-eryn" viewBox="-3 -2 256 78" fill="none" stroke="currentColor" stroke-linecap="square">
+      <!-- E -->
+      <line x1="0" y1="0" x2="0" y2="72" stroke-width="5"/>
+      <line x1="0" y1="0" x2="42" y2="0" stroke-width="2"/>
+      <line x1="0" y1="36" x2="30" y2="36" stroke-width="2"/>
+      <line x1="0" y1="72" x2="42" y2="72" stroke-width="2"/>
+      <!-- R -->
+      <line x1="60" y1="0" x2="60" y2="72" stroke-width="5"/>
+      <path d="M 60,0 L 92,0 C 106,0 108,9 108,20 C 108,31 100,38 60,38" stroke-width="2.5"/>
+      <line x1="70" y1="38" x2="107" y2="72" stroke-width="3"/>
+      <!-- Y -->
+      <line x1="126" y1="0" x2="153" y2="42" stroke-width="3"/>
+      <line x1="180" y1="0" x2="153" y2="42" stroke-width="3"/>
+      <line x1="153" y1="42" x2="153" y2="72" stroke-width="5"/>
+      <!-- N -->
+      <line x1="198" y1="0" x2="198" y2="72" stroke-width="5"/>
+      <line x1="198" y1="0" x2="248" y2="72" stroke-width="2"/>
+      <line x1="248" y1="0" x2="248" y2="72" stroke-width="5"/>
+    </symbol>
+
+    <!-- Ícone do WhatsApp, reaproveitado nos botões -->
+    <symbol id="icon-wa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Link de acessibilidade: permite pular direto pro conteúdo usando o teclado -->
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!--
+    BOTÃO WHATSAPP FLUTUANTE
+    Número no formato: https://wa.me/55 + DDD + número.
+    O "?text=" já deixa uma mensagem escrita pro cliente só apertar enviar.
+  -->
+  <a href="https://wa.me/5546988224523?text=Oi!%20Vim%20pelo%20site%20da%20Eryn." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Conversar no WhatsApp">
+    <svg width="22" height="22" aria-hidden="true"><use href="#icon-wa"/></svg>
+    <span class="wa-txt">WhatsApp</span>
+  </a>
+
+  <!--
+    NAVBAR
+    Transparente, só com a logo.
+    O scripts.js troca a cor da logo (classe .on-dark) quando ela passa
+    por cima de uma seção escura (data-tema="escuro").
+  -->
+  <nav class="nav" id="nav">
+    <a href="#inicio" class="nav-logo" aria-label="Eryn, voltar ao início">
+      <svg width="74" height="23" aria-hidden="true"><use href="#logo-eryn"/></svg>
+    </a>
+  </nav>
+
+  <main id="conteudo">
+
+    <!-- ══════════════════════════════════════
+         HERO
+         Esquerda: título, texto e botões.
+         Direita: celular com conversa animada mostrando,
+         na prática, o que a Eryn entrega.
+    ══════════════════════════════════════ -->
+    <section id="inicio" class="hero">
+      <div class="hero-inner">
+
+        <div class="hero-text">
+          <h1 class="hero-title">
+            <span class="ln"><span>Menos tempo</span></span>
+            <span class="ln"><span>no WhatsApp.</span></span>
+            <span class="ln"><span>Mais tempo no</span></span>
+            <span class="ln"><span>seu negócio.</span></span>
+          </h1>
+
+          <p class="hero-lead hero-fade" style="--d: .55s">
+            A Eryn cria sites, agendamento online, catálogos com pedido pelo WhatsApp, automações e sistemas sob medida, do comércio do bairro à empresa com vários setores. Você explica como trabalha; a gente monta, coloca no ar e continua cuidando.
+          </p>
+
+          <div class="hero-btns hero-fade" style="--d: .7s">
+            <a href="https://wa.me/5546988224523?text=Oi!%20Vim%20pelo%20site%20da%20Eryn." target="_blank" rel="noopener noreferrer" class="btn">
+              <svg width="18" height="18" aria-hidden="true"><use href="#icon-wa"/></svg>
+              Conversar no WhatsApp
+            </a>
+            <a href="#como-funciona" class="btn-line">Ver como funciona</a>
+          </div>
+
+          <p class="hero-note hero-fade" style="--d: .85s">
+            <span class="dot-on" aria-hidden="true"></span>
+            Presencial em Francisco Beltrão e região, online para todo o Brasil.
+          </p>
+        </div>
+
+        <!--
+          CELULAR DEMONSTRATIVO
+          As conversas são EXEMPLOS (não são clientes reais).
+          O scripts.js lê os roteiros e mostra mensagem por mensagem.
+          Os botões abaixo do celular trocam o exemplo.
+        -->
+        <div class="hero-demo hero-fade" style="--d: .35s">
+          <div class="phone" aria-live="polite">
+            <div class="phone-top">
+              <div class="phone-av" id="demo-av" aria-hidden="true">B</div>
+              <div>
+                <div class="phone-name" id="demo-nome">Barbearia</div>
+                <div class="phone-status">atendimento automático</div>
+              </div>
+            </div>
+            <div class="phone-chat" id="demo-chat"></div>
+            <div class="phone-toast" id="demo-toast" aria-hidden="true">
+              <span class="toast-ic">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span id="demo-toast-txt">Novo agendamento</span>
+            </div>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="Escolha um exemplo">
+            <button class="demo-tab" role="tab" aria-selected="true" data-cena="barbearia">Barbearia</button>
+            <button class="demo-tab" role="tab" aria-selected="false" data-cena="loja">Loja</button>
+            <button class="demo-tab" role="tab" aria-selected="false" data-cena="restaurante">Restaurante</button>
+            <button class="demo-tab" role="tab" aria-selected="false" data-cena="empresa">Empresa</button>
+          </div>
+          <p class="demo-caption">Exemplo de atendimento automático</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         ANTES E DEPOIS
+         Cada linha liga um problema do dia a dia
+         à solução correspondente.
+         Para adicionar: duplique um <li class="par">.
+    ══════════════════════════════════════ -->
+    <section class="sec sec-creme" id="antes-depois">
+      <div class="wrap">
+        <h2 class="sec-title reveal">Reconhece alguma dessas?</h2>
+        <p class="sec-sub reveal">Coisas que viram rotina e ninguém percebe quanto tempo levam.</p>
+
+        <div class="pares-head" aria-hidden="true">
+          <span>Hoje</span>
+          <span>Com a Eryn</span>
+        </div>
+
+        <ul class="pares">
+          <li class="par reveal">
+            <p class="par-hoje">A agenda inteira mora em conversas do WhatsApp.</p>
+            <p class="par-eryn">O cliente vê os horários livres e marca sozinho. Você só recebe o aviso.</p>
+          </li>
+          <li class="par reveal">
+            <p class="par-hoje">Você responde preço e horário de funcionamento várias vezes por dia.</p>
+            <p class="par-eryn">As perguntas de sempre são respondidas na hora, até fora do expediente.</p>
+          </li>
+          <li class="par reveal">
+            <p class="par-hoje">Pedido anotado em papel, print ou áudio.</p>
+            <p class="par-eryn">O pedido chega organizado: produto, tamanho, nome e endereço.</p>
+          </li>
+          <li class="par reveal">
+            <p class="par-hoje">Quem procura no Google não encontra você.</p>
+            <p class="par-eryn">Um site com o seu nome .com.br, feito para aparecer nas buscas da região.</p>
+          </li>
+          <li class="par reveal">
+            <p class="par-hoje">Uma planilha que só uma pessoa entende.</p>
+            <p class="par-eryn">Um painel simples, para ver e atualizar tudo pelo celular.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         SERVIÇOS
+         Seção escura (data-tema="escuro" → logo fica creme).
+         Para adicionar um serviço: duplique um <article class="srv">.
+    ══════════════════════════════════════ -->
+    <section class="sec sec-floresta" id="servicos" data-tema="escuro">
+      <div class="wrap">
+        <h2 class="sec-title reveal">O que a gente faz</h2>
+        <p class="sec-sub reveal">Dá pra começar por um e somar os outros quando fizer sentido.</p>
+
+        <div class="srv-grid">
+          <article class="srv reveal">
+            <div class="srv-ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+            </div>
+            <h3 class="srv-title">Site profissional</h3>
+            <p class="srv-desc">A página da sua empresa com endereço próprio, fotos, serviços e um botão direto pro seu WhatsApp. Pensado primeiro para o celular.</p>
+            <p class="srv-pra">Para quem ainda não tem site ou tem um que não representa mais o negócio.</p>
+          </article>
+
+          <article class="srv reveal">
+            <div class="srv-ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+            </div>
+            <h3 class="srv-title">Agendamento online</h3>
+            <p class="srv-desc">O cliente escolhe o serviço e o horário livre, e recebe lembrete antes. Você acompanha tudo numa agenda só, sem horário marcado em dobro.</p>
+            <p class="srv-pra">Para barbearias, salões, clínicas e estúdios.</p>
+          </article>
+
+          <article class="srv reveal">
+            <div class="srv-ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+            </div>
+            <h3 class="srv-title">Catálogo com pedido no WhatsApp</h3>
+            <p class="srv-desc">Seus produtos com foto, tamanho e estoque. O cliente monta o pedido no site e ele chega pronto na sua conversa, sem ida e volta.</p>
+            <p class="srv-pra">Para lojas, confeitarias, marmitarias e quem vende por encomenda.</p>
+          </article>
+
+          <article class="srv reveal">
+            <div class="srv-ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5-5-5M12 19h8"/></svg>
+            </div>
+            <h3 class="srv-title">Automações e sistemas sob medida</h3>
+            <p class="srv-desc">Atendimento automático, painéis de controle e sistemas internos para tirar da sua rotina o que é repetitivo.</p>
+            <p class="srv-pra">Para empresas maiores, com setores e processos que ainda dependem de planilha, papel e mensagem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         COMO FUNCIONA
+         Linha do tempo vertical. A linha verde vai
+         se preenchendo conforme a pessoa rola a página
+         (controlado no scripts.js pela variável --progresso).
+    ══════════════════════════════════════ -->
+    <section class="sec sec-creme" id="como-funciona">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 class="sec-title reveal">Como funciona</h2>
+          <p class="sec-sub reveal">Quatro passos, sem pular nenhum. Você sabe o que vai acontecer antes de cada um.</p>
+        </div>
+
+        <ol class="passos" id="passos">
+          <li class="passo">
+            <span class="passo-n" aria-hidden="true">1</span>
+            <div>
+              <h3 class="passo-title">Uma conversa, sem custo</h3>
+              <p class="passo-desc">Você conta como funciona o seu dia a dia, pessoalmente ou por vídeo. A gente entende o que está travando e o que vale a pena melhorar primeiro.</p>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="passo-n" aria-hidden="true">2</span>
+            <div>
+              <h3 class="passo-title">Proposta por escrito</h3>
+              <p class="passo-desc">O que vai ser feito, em quanto tempo e por quanto. Tudo combinado no papel antes de começar.</p>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="passo-n" aria-hidden="true">3</span>
+            <div>
+              <h3 class="passo-title">Construção com você acompanhando</h3>
+              <p class="passo-desc">Você vê o projeto andando e pede ajustes no caminho, em vez de só conhecer o resultado no final.</p>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="passo-n" aria-hidden="true">4</span>
+            <div>
+              <h3 class="passo-title">No ar, e com suporte</h3>
+              <p class="passo-desc">A gente publica, mostra como usar e continua cuidando da hospedagem, dos ajustes e das melhorias.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         QUEM SOMOS
+         Texto curto + compromissos + sócios.
+         Para usar foto no lugar das iniciais, troque
+         <span class="socio-av">KA</span> por
+         <img src="katriel.jpg" class="socio-av" alt="Katriel Alves da Silva">
+    ══════════════════════════════════════ -->
+    <section class="sec sec-areia" id="sobre">
+      <div class="wrap sobre">
+        <div class="sobre-texto">
+          <h2 class="sec-title sec-title-esq reveal">Quem conversa com você é quem constrói</h2>
+          <p class="sobre-lead reveal">
+            A Eryn nasceu em 2026, em Francisco Beltrão. Somos dois sócios e fazemos cada projeto do começo ao fim, sem repassar para terceiros. Se algo precisar mudar depois, você sabe exatamente com quem falar.
+          </p>
+
+          <ul class="compromissos">
+            <li class="reveal"><strong>Tudo combinado por escrito.</strong> Escopo, prazo e valor antes de começar.</li>
+            <li class="reveal"><strong>Linguagem simples.</strong> Você não precisa entender de tecnologia para contratar nem para usar.</li>
+            <li class="reveal"><strong>A gente não some depois da entrega.</strong> Ajustes e suporte fazem parte do serviço.</li>
+          </ul>
+        </div>
+
+        <div class="socios">
+          <div class="socio reveal">
+            <span class="socio-av" aria-hidden="true">KA</span>
+            <div>
+              <div class="socio-nome">Katriel Alves da Silva</div>
+              <div class="socio-papel">Sócio, consultoria e estratégia</div>
+            </div>
+          </div>
+          <div class="socio reveal">
+            <span class="socio-av" aria-hidden="true">JP</span>
+            <div>
+              <div class="socio-nome">João Pedro Martins</div>
+              <div class="socio-papel">Sócio, desenvolvimento e projetos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PERGUNTAS FREQUENTES
+         Accordion: a resposta abre e fecha com
+         animação de altura (ver .faq-a no CSS).
+         Para adicionar: duplique um .faq-item e
+         troque os ids (faq-7, faq-7-btn...).
+    ══════════════════════════════════════ -->
+    <section class="sec sec-creme" id="faq">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 class="sec-title reveal">Perguntas frequentes</h2>
+          <p class="sec-sub reveal">Não achou a sua? Pergunta direto no <a class="link" href="https://wa.me/5546988224523" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+        </div>
+
+        <div class="faq">
+          <div class="faq-item">
+            <h3>
+              <button class="faq-btn" id="faq-1-btn" aria-expanded="false" aria-controls="faq-1">
+                A primeira conversa é paga?
+                <span class="faq-ic" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-1-btn">
+              <div><p>Não. A conversa para entender o seu negócio é sem custo e sem compromisso. Se fizer sentido, a gente manda uma proposta por escrito. Se não fizer, tudo bem.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-btn" id="faq-2-btn" aria-expanded="false" aria-controls="faq-2">
+                Vocês atendem fora de Francisco Beltrão?
+                <span class="faq-ic" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-2-btn">
+              <div><p>Sim. Na cidade e na região a gente pode ir até você. Para outras cidades, tudo é feito online, por vídeo e WhatsApp.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-btn" id="faq-3-btn" aria-expanded="false" aria-controls="faq-3">
+                Quanto tempo leva para ficar pronto?
+                <span class="faq-ic" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-3-btn">
+              <div><p>Depende do que vai ser feito. Um site simples fica pronto bem antes de um sistema com várias funções. O prazo de cada projeto vai escrito na proposta, antes de você aprovar.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-btn" id="faq-4-btn" aria-expanded="false" aria-controls="faq-4">
+                Como funciona o pagamento?
+                <span class="faq-ic" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-4" role="region" aria-labelledby="faq-4-btn">
+              <div><p>O valor é combinado na proposta, antes de começar. Normalmente existe um plano mensal que cobre hospedagem, manutenção e ajustes de visual. Funções novas são orçadas à parte e só entram se você aprovar.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-btn" id="faq-5-btn" aria-expanded="false" aria-controls="faq-5">
+                Preciso entender de tecnologia?
+                <span class="faq-ic" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-5" role="region" aria-labelledby="faq-5-btn">
+              <div><p>Não. A parte técnica fica com a gente. Você aprende só o necessário para usar no dia a dia, e a gente deixa tudo o mais simples possível.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-btn" id="faq-6-btn" aria-expanded="false" aria-controls="faq-6">
+                Já tenho um site. Vocês podem melhorar ele?
+                <span class="faq-ic" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-6" role="region" aria-labelledby="faq-6-btn">
+              <div><p>Pode ser. Na primeira conversa a gente avalia se vale mais a pena ajustar o que existe ou começar um novo, e explica o motivo.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         CHAMADA FINAL (CTA)
+    ══════════════════════════════════════ -->
+    <section class="cta" id="contato" data-tema="escuro">
+      <div class="wrap cta-inner">
+        <h2 class="cta-title reveal">Vamos conversar sobre o seu negócio?</h2>
+        <p class="cta-sub reveal">Conta pra gente como funciona o seu dia a dia. A primeira conversa é sem custo.</p>
+        <div class="cta-btns reveal">
+          <a href="https://wa.me/5546988224523?text=Oi!%20Vim%20pelo%20site%20da%20Eryn." target="_blank" rel="noopener noreferrer" class="btn btn-creme">
+            <svg width="18" height="18" aria-hidden="true"><use href="#icon-wa"/></svg>
+            Conversar no WhatsApp
+          </a>
+          <a href="mailto:erynconsultoria@gmail.com" class="btn-line btn-line-claro">Enviar e-mail</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       RODAPÉ
+       Enxuto: logo, uma frase, três contatos e o copyright.
+       Os contatos individuais dos sócios saíram daqui:
+       o canal oficial é o WhatsApp e o Instagram da Eryn.
+  ══════════════════════════════════════ -->
+  <footer class="footer" data-tema="escuro">
+    <div class="wrap footer-inner">
+      <div class="footer-marca">
+        <svg width="68" height="21" aria-hidden="true"><use href="#logo-eryn"/></svg>
+        <p>Sites, automações e sistemas sob medida para empresas de todos os tamanhos. Francisco Beltrão, PR.</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="https://wa.me/5546988224523" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/eryn.consultoria" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="mailto:erynconsultoria@gmail.com">E-mail</a></li>
+      </ul>
+    </div>
+    <div class="wrap footer-copy">© 2026 Eryn Consultoria &amp; Tecnologia</div>
+  </footer>
+
+  <!-- Toda a interatividade está em scripts.js (defer = roda depois do HTML carregar) -->
+  <script src="scripts.js" defer></script>
+</body>
+</html>
