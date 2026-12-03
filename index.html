@@ -36,23 +36,25 @@
 
   <!--
     FONTES
-    Clash Display    → títulos (fonte da marca)
-    Instrument Serif → palavras em itálico de destaque nos títulos
-    Inter            → textos corridos
+    Clash Display → títulos
+    Unbounded     → só a logo ERYN (letra larga e grossa)
+                    "&text=ERYN" baixa só essas 4 letras: arquivo minúsculo
+    Inter         → textos corridos
   -->
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=ERYN&display=swap" rel="stylesheet" />
 
   <!-- Todo o visual está em styles.css -->
   <!--
-    ?v=10 no fim dos arquivos: "versão". Quando mudar o CSS ou o JS,
+    ?v=11 no fim dos arquivos: "versão". Quando mudar o CSS ou o JS,
     aumente esse número (v=4, v=5...) nos três arquivos. Assim o navegador
     e o GitHub Pages baixam o arquivo novo na hora, em vez de usar o antigo guardado.
   -->
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 
   <!--
     DADOS ESTRUTURADOS (JSON-LD)
@@ -85,33 +87,8 @@
 </head>
 <body>
 
-  <!--
-    LOGO ERYN (desenho único, reaproveitado)
-    O desenho fica definido uma vez aqui como <symbol>.
-    Onde a logo aparece, usamos <use href="#logo-eryn">.
-    stroke="currentColor" → a logo pega a cor do texto do elemento pai,
-    então dá pra deixar verde ou creme só mudando "color" no CSS.
-  -->
+  <!-- Ícones reaproveitados (definidos uma vez, usados com <use href="#...">) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="logo-eryn" viewBox="-3 -2 256 78" fill="none" stroke="currentColor" stroke-linecap="square">
-      <!-- E -->
-      <line x1="0" y1="0" x2="0" y2="72" stroke-width="5"/>
-      <line x1="0" y1="0" x2="42" y2="0" stroke-width="2"/>
-      <line x1="0" y1="36" x2="30" y2="36" stroke-width="2"/>
-      <line x1="0" y1="72" x2="42" y2="72" stroke-width="2"/>
-      <!-- R -->
-      <line x1="60" y1="0" x2="60" y2="72" stroke-width="5"/>
-      <path d="M 60,0 L 92,0 C 106,0 108,9 108,20 C 108,31 100,38 60,38" stroke-width="2.5"/>
-      <line x1="70" y1="38" x2="107" y2="72" stroke-width="3"/>
-      <!-- Y -->
-      <line x1="126" y1="0" x2="153" y2="42" stroke-width="3"/>
-      <line x1="180" y1="0" x2="153" y2="42" stroke-width="3"/>
-      <line x1="153" y1="42" x2="153" y2="72" stroke-width="5"/>
-      <!-- N -->
-      <line x1="198" y1="0" x2="198" y2="72" stroke-width="5"/>
-      <line x1="198" y1="0" x2="248" y2="72" stroke-width="2"/>
-      <line x1="248" y1="0" x2="248" y2="72" stroke-width="5"/>
-    </symbol>
 
     <!-- Ícone do WhatsApp, reaproveitado nos botões -->
     <symbol id="icon-wa" viewBox="0 0 24 24">
@@ -139,7 +116,7 @@
   -->
   <nav class="nav" id="nav">
     <a href="#inicio" class="nav-logo" aria-label="Eryn, voltar ao início">
-      <svg width="74" height="23" aria-hidden="true"><use href="#logo-eryn"/></svg>
+      <span class="logo-txt">ERYN</span>
     </a>
   </nav>
 
@@ -177,7 +154,7 @@
         </p>
 
         <div class="hero-btns hero-fade" style="--d: .6s">
-          <a href="https://wa.me/5546988224523?text=Oi!%20Vim%20pelo%20site%20da%20Eryn." target="_blank" rel="noopener noreferrer" class="btn btn-mel">
+          <a href="https://wa.me/5546988224523?text=Oi!%20Vim%20pelo%20site%20da%20Eryn." target="_blank" rel="noopener noreferrer" class="btn btn-destaque">
             <svg width="18" height="18" aria-hidden="true"><use href="#icon-wa"/></svg>
             Conversar no WhatsApp
           </a>
@@ -197,31 +174,40 @@
           <div class="painel-barra"><i></i><i></i><i></i><span>painel.seunegocio.com.br</span></div>
           <div class="painel-corpo">
             <aside class="painel-menu">
-              <b class="pm-logo">Seu negócio</b>
-              <span class="pm-item ativo">Início</span>
-              <span class="pm-item">Agenda</span>
-              <span class="pm-item">Pedidos</span>
-              <span class="pm-item">Mensagens</span>
-              <span class="pm-item">Clientes</span>
+              <b class="pm-logo" id="pm-logo">Barbearia</b>
+              <div id="pm-menu" class="pm-menu-itens">
+                <span class="pm-item ativo">Início</span>
+                <span class="pm-item">Agenda</span>
+                <span class="pm-item">Clientes</span>
+                <span class="pm-item">Serviços</span>
+                <span class="pm-item">Mensagens</span>
+              </div>
             </aside>
-            <div class="painel-main">
-              <div class="pm-ola">Bom dia! Aqui está o resumo de hoje.</div>
-              <div class="pm-cards">
-                <div class="pm-card pm-card-destaque"><small>Respondidas sozinhas</small><strong>38</strong><em>fora do horário: 9</em></div>
-                <div class="pm-card"><small>Agendamentos hoje</small><strong>12</strong><em>3 novos desde ontem</em></div>
-                <div class="pm-card"><small>Pedidos no WhatsApp</small><strong>5</strong><em>2 aguardando envio</em></div>
+            <!--
+              O conteúdo abaixo é o exemplo da Barbearia (aparece mesmo sem JS).
+              O scripts.js troca tudo isso quando a pessoa muda de aba,
+              usando os dados de "painel" dentro de CENAS.
+            -->
+            <div class="painel-main" id="pm-main">
+              <div class="pm-ola" id="pm-ola">Boa noite! Aqui está o resumo de hoje.</div>
+              <div class="pm-cards" id="pm-cards">
+                <div class="pm-card pm-card-destaque"><small>Agendamentos hoje</small><strong>12</strong><em>3 novos desde ontem</em></div>
+                <div class="pm-card"><small>Respondidas sozinhas</small><strong>38</strong><em>fora do horário: 9</em></div>
+                <div class="pm-card"><small>Lembretes enviados</small><strong>11</strong><em>nenhuma falta hoje</em></div>
               </div>
               <div class="pm-linhas">
                 <div class="pm-bloco">
-                  <div class="pm-titulo">Próximos horários</div>
-                  <div class="pm-linha"><span>14:00</span>Corte e barba<i class="ok">confirmado</i></div>
-                  <div class="pm-linha"><span>15:30</span>Corte<i class="ok">confirmado</i></div>
-                  <div class="pm-linha"><span>16:00</span>Sobrancelha<i>aguardando</i></div>
+                  <div class="pm-titulo" id="pm-lista-titulo">Próximos horários</div>
+                  <div id="pm-lista">
+                    <div class="pm-linha"><span>14:00</span>Corte e barba<i class="ok">confirmado</i></div>
+                    <div class="pm-linha"><span>15:30</span>Corte<i class="ok">confirmado</i></div>
+                    <div class="pm-linha"><span>16:00</span>Sobrancelha<i>aguardando</i></div>
+                  </div>
                 </div>
                 <div class="pm-bloco">
-                  <div class="pm-titulo">Semana</div>
-                  <div class="pm-grafico">
-                    <span style="--h:45%"></span><span style="--h:62%"></span><span style="--h:54%"></span><span style="--h:78%"></span><span style="--h:70%"></span><span style="--h:92%"></span><span style="--h:36%"></span>
+                  <div class="pm-titulo" id="pm-grafico-titulo">Agendamentos na semana</div>
+                  <div class="pm-grafico" id="pm-grafico">
+                    <span style="--h:45%"></span><span style="--h:62%"></span><span style="--h:54%"></span><span style="--h:78%"></span><span style="--h:70%"></span><span class="hoje" style="--h:92%"></span><span style="--h:36%"></span>
                   </div>
                 </div>
               </div>
@@ -372,7 +358,7 @@
           <article class="bx bx-creme reveal">
             <div class="bx-txt">
               <h3 class="bx-title">Site profissional</h3>
-              <p class="bx-desc">A página da sua empresa com endereço próprio, fotos, serviços e um botão direto pro seu WhatsApp. Pensado primeiro para o celular.</p>
+              <p class="bx-desc">A página da sua empresa com endereço próprio, fotos, serviços e um botão direto pro seu WhatsApp. Funciona bem no computador e no celular.</p>
               <p class="bx-pra">Para quem ainda não tem site ou tem um que não representa mais o negócio.</p>
             </div>
             <div class="bx-art art-site" aria-hidden="true">
@@ -391,8 +377,8 @@
             </div>
           </article>
 
-          <!-- 2. AGENDAMENTO — cartão mel, horário sendo marcado -->
-          <article class="bx bx-mel reveal">
+          <!-- 2. AGENDAMENTO — cartão linho (bege), horário sendo marcado -->
+          <article class="bx bx-linho reveal">
             <div class="bx-txt">
               <h3 class="bx-title">Agendamento online</h3>
               <p class="bx-desc">O cliente escolhe o serviço e o horário livre, e recebe lembrete antes. Você acompanha tudo numa agenda só.</p>
@@ -522,7 +508,7 @@
             <p class="plano-desc">Para quem precisa ser encontrado e passar confiança.</p>
             <p class="plano-preco">Valor na proposta</p>
             <ul class="plano-itens">
-              <li>Site profissional, feito para celular</li>
+              <li>Site profissional, para web e mobile</li>
               <li>Endereço próprio (.com.br)</li>
               <li>Botão direto para o seu WhatsApp</li>
               <li>Aparecer no Google e no Maps</li>
@@ -543,7 +529,7 @@
               <li>Respostas automáticas para as perguntas de sempre</li>
               <li>Mudanças de visual sem custo extra</li>
             </ul>
-            <a href="https://wa.me/5546988224523?text=Oi!%20Quero%20saber%20do%20plano%20Atendimento." target="_blank" rel="noopener noreferrer" class="btn btn-mel plano-btn">Quero este</a>
+            <a href="https://wa.me/5546988224523?text=Oi!%20Quero%20saber%20do%20plano%20Atendimento." target="_blank" rel="noopener noreferrer" class="btn btn-destaque plano-btn">Quero este</a>
           </article>
 
           <article class="plano reveal">
@@ -723,7 +709,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-marca">
-        <svg width="68" height="21" aria-hidden="true"><use href="#logo-eryn"/></svg>
+        <span class="logo-txt">ERYN</span>
         <p>Sites, automações e sistemas sob medida para empresas de todos os tamanhos. Francisco Beltrão, PR.</p>
       </div>
 
@@ -737,6 +723,6 @@
   </footer>
 
   <!-- Toda a interatividade está em scripts.js (defer = roda depois do HTML carregar) -->
-  <script src="scripts.js?v=10" defer></script>
+  <script src="scripts.js?v=11" defer></script>
 </body>
 </html>

@@ -35,10 +35,13 @@
   --salvia:       #9DBB9F;  /* verde acinzentado, calmo: manchas de fundo e detalhes */
   --menta:        #D6E8D9;  /* verde bem claro: cartão e fundos suaves */
 
-  /* Mel: o único tom quente, usado com moderação para dar vida */
-  --mel:          #E3B866;
-  --mel-claro:    #F3E2B8;
-  --rosa:         #F0DCD3;  /* não usado nesta paleta; existe para a versão musgo */
+  /* Destaques — a paleta é só verde + bege (o dourado saiu em dez/2026)
+     --luz:   verde claro luminoso, para destacar sobre o fundo escuro
+     --linho: bege mais fechado, para variar dos cremes sem sair da família
+     --linho-txt: texto em cima do linho (selos de "aguardando") */
+  --luz:          #A9DDBB;
+  --linho:        #E4D9C3;
+  --linho-txt:    #6A5C45;
 
   /* Conversa do celular */
   --chat-fundo:   #EFE8D8;  /* fundo da conversa */
@@ -249,6 +252,18 @@ button {
 }
 .nav-logo { color: var(--floresta); }
 
+/* LOGO ERYN
+   Texto em Unbounded ExtraBold: letra larga e grossa, que não some de longe.
+   A cor vem do elemento pai (nav = creme, rodapé = creme). */
+.logo-txt {
+  font-family: 'Unbounded', var(--f-titulo);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: currentColor;
+}
+
 /* Botão flutuante do WhatsApp.
    Começa escondido e aparece quando a pessoa rola além do topo
    (o hero já tem o botão principal). Classe .show vem do JS. */
@@ -311,10 +326,10 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   border-radius: 50%;
   background: radial-gradient(closest-side, #061A13 86%, #0E3527 97%, #1C4A38 100%);
   box-shadow:
-    0 -1px 0 0 rgba(243, 226, 184, 0.9),            /* fio de luz na borda */
-    0 -6px 26px 0 rgba(227, 184, 102, 0.55),        /* brilho mel */
+    0 -1px 0 0 rgba(226, 244, 231, 0.9),            /* fio de luz na borda */
+    0 -6px 26px 0 rgba(169, 221, 187, 0.5),         /* brilho verde-luz */
     0 -40px 120px 10px rgba(59, 117, 88, 0.6),      /* halo verde */
-    inset 0 40px 90px -30px rgba(227, 184, 102, 0.25);
+    inset 0 40px 90px -30px rgba(169, 221, 187, 0.18);
   opacity: calc(0.75 + var(--nascer, 0) * 0.25);
 }
 /* Clarão suave acima do horizonte, "respirando" devagar */
@@ -327,7 +342,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   height: 520px;
   translate: -50% 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(227, 184, 102, 0.22), rgba(59, 117, 88, 0.18) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(169, 221, 187, 0.2), rgba(59, 117, 88, 0.2) 55%, transparent);
   filter: blur(20px);
   animation: clarear 9s ease-in-out infinite alternate;
 }
@@ -373,7 +388,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 .aurora span:nth-child(3) {
   width: 380px; height: 380px;
   left: 38%; top: 46%;
-  background: rgba(243, 226, 184, 0.7);
+  background: rgba(228, 217, 195, 0.75);
   animation: deriva3 32s ease-in-out infinite alternate;
 }
 @keyframes deriva1 { to { transform: translate(-90px, 70px) scale(1.12); } }
@@ -430,15 +445,11 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   from { transform: translateY(105%); }
   to   { transform: translateY(0); }
 }
-/* Palavras de destaque: serifada em itálico, cor de mel */
+/* Palavras de destaque: mesma fonte grossa do título, só muda a cor */
 .hero-title em,
 .cta-title em {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.1em;
-  letter-spacing: 0;
-  color: #EBCB8B;
+  font-style: normal;
+  color: var(--luz);
 }
 
 /* Demais itens do hero: aparecem com atraso definido em --d no HTML */
@@ -462,9 +473,9 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   gap: 12px;
 }
 
-/* Botão de destaque em mel (usado no topo e nos planos) */
-.btn-mel { background: var(--mel); color: #0A2A20; }
-.btn-mel:hover { background: #EDC77C; }
+/* Botão de destaque: creme sobre fundo escuro (usado no topo e nos planos) */
+.btn-destaque { background: var(--creme); color: var(--floresta); }
+.btn-destaque:hover { background: #fff; }
 
 /* Pontinho verde "aceso", pulsando devagar */
 .dot-on {
@@ -542,6 +553,8 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   border-right: 1px solid #E8E0CF;
 }
 .pm-logo { font-family: var(--f-titulo); font-weight: 600; font-size: 16px; color: var(--floresta); padding: 0 10px 14px; }
+/* Caixa dos itens do menu: "contents" faz os itens se comportarem como filhos diretos do menu */
+.pm-menu-itens { display: contents; }
 .pm-item { padding: 9px 10px; border-radius: 9px; font-size: 14px; color: var(--tinta-suave); }
 .pm-item.ativo { background: var(--floresta); color: var(--creme); font-weight: 500; }
 
@@ -586,8 +599,9 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   font-size: 11.5px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: var(--mel-claro);
-  color: #7A5A1E;
+  background: var(--linho);
+  color: var(--linho-txt);
+  white-space: nowrap;   /* o selo nunca quebra em duas linhas */
 }
 .pm-linha i.ok { background: var(--menta); color: var(--floresta); }
 
@@ -607,7 +621,8 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   transform-origin: bottom;
   animation: crescer 1.2s var(--suave) both;
 }
-.pm-grafico span:nth-child(6) { background: var(--mel); }
+/* Barra em destaque (o dia de hoje): classe .hoje vem do scripts.js */
+.pm-grafico span.hoje { background: var(--floresta); }
 .pm-grafico span:nth-child(1) { animation-delay: 1.0s; }
 .pm-grafico span:nth-child(2) { animation-delay: 1.08s; }
 .pm-grafico span:nth-child(3) { animation-delay: 1.16s; }
@@ -679,7 +694,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 }
 .hero .demo-tab                        { color: rgba(243, 238, 226, 0.72); }
 .hero .demo-tab:hover                  { color: var(--creme); }
-.hero .demo-tab[aria-selected="true"]  { background: var(--mel); color: #0A2A20; }
+.hero .demo-tab[aria-selected="true"]  { background: var(--creme); color: var(--floresta); }
 .hero .demo-caption                    { color: rgba(243, 238, 226, 0.55); }
 .hero .phone {
   color: var(--tinta);      /* o hero usa texto creme; o celular volta ao texto escuro */
@@ -980,7 +995,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 .bx:nth-child(2), .bx:nth-child(3) { grid-column: span 5; }
 
 .bx-creme     { background: var(--creme); }
-.bx-mel       { background: var(--mel-claro); }
+.bx-linho     { background: var(--linho); }
 .bx-menta     { background: var(--menta); }
 .bx-eucalipto { background: var(--eucalipto); color: var(--creme); }
 
@@ -1059,7 +1074,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 }
 .br-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .br-cards span { height: 46px; border-radius: 9px; background: var(--menta); }
-.br-cards span:nth-child(2) { background: var(--mel-claro); }
+.br-cards span:nth-child(2) { background: var(--linho); }
 
 /* Cada peça "surge" em sequência; todas usam o mesmo ciclo de 7s */
 .br-hero, .br-l1, .br-l2, .br-row, .br-cards span {
@@ -1096,19 +1111,19 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   text-align: center;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.75);
-  border: 1px solid color-mix(in srgb, var(--mel) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--musgo) 35%, transparent);
   font-weight: 600;
   font-size: 14px;
   color: var(--floresta);
 }
 .ag-ocupado {
   color: rgba(24, 38, 31, 0.35);
-  background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--mel) 25%, transparent) 6px 8px);
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--musgo) 16%, transparent) 6px 8px);
   text-decoration: line-through;
 }
 .ag-alvo { animation: marcar 6s var(--suave) infinite; }
 @keyframes marcar {
-  0%, 22%  { background: rgba(255, 255, 255, 0.75); color: var(--floresta); transform: none; border-color: color-mix(in srgb, var(--mel) 55%, transparent); }
+  0%, 22%  { background: rgba(255, 255, 255, 0.75); color: var(--floresta); transform: none; border-color: color-mix(in srgb, var(--musgo) 35%, transparent); }
   30%      { transform: scale(0.94); }
   38%, 88% { background: var(--floresta); color: var(--creme); transform: none; border-color: var(--floresta); }
   100%     { background: rgba(255, 255, 255, 0.75); color: var(--floresta); }
@@ -1146,7 +1161,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   background: rgba(255, 255, 255, 0.8);
 }
 .cat-foto { display: block; height: 72px; border-radius: 10px; margin-bottom: 8px; }
-.cf1 { background: linear-gradient(160deg, var(--mel-claro), var(--mel)); }
+.cf1 { background: linear-gradient(160deg, var(--menta), var(--salvia)); }
 .cf2 { background: linear-gradient(160deg, var(--salvia), var(--musgo)); }
 .cf3 { background: linear-gradient(160deg, var(--areia), var(--linha)); }
 .cat-item b { display: block; height: 7px; width: 55%; border-radius: 4px; background: var(--areia); }
@@ -1207,7 +1222,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   white-space: nowrap;
 }
 .fl-in   { animation: acender 6s ease infinite; }
-.fl-meio { animation: acender 6s ease 1.3s infinite; background: color-mix(in srgb, var(--mel) 14%, transparent); border-color: color-mix(in srgb, var(--mel) 40%, transparent); }
+.fl-meio { animation: acender 6s ease 1.3s infinite; background: color-mix(in srgb, var(--luz) 14%, transparent); border-color: color-mix(in srgb, var(--luz) 40%, transparent); }
 .fl-saidas { display: grid; gap: 8px; }
 .fl-s1 { animation: acender 6s ease 2.6s infinite; }
 .fl-s2 { animation: acender 6s ease 2.8s infinite; }
@@ -1217,7 +1232,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   8%, 30%  { box-shadow: 0 0 0 4px color-mix(in srgb, var(--broto-claro) 22%, transparent); background: color-mix(in srgb, var(--broto-claro) 22%, transparent); }
 }
 
-/* Cabo entre os blocos, com uma bolinha cor de mel viajando por ele */
+/* Cabo entre os blocos, com uma bolinha verde-luz viajando por ele */
 .fl-cabo {
   position: relative;
   flex: 1 1 24px;
@@ -1233,8 +1248,8 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   height: 8px;
   margin-top: -4px;
   border-radius: 50%;
-  background: var(--mel);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--mel) 80%, transparent);
+  background: var(--luz);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--luz) 80%, transparent);
   opacity: 0;
   animation: viajar 6s ease-in-out infinite;
 }
@@ -1342,8 +1357,8 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   margin-bottom: 16px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--mel-claro);
-  color: #5E4512;
+  background: var(--menta);
+  color: var(--floresta);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1365,7 +1380,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   font-weight: 600;
   color: var(--musgo);
 }
-.plano-destaque .plano-preco { border-color: rgba(243, 238, 226, 0.16); color: #EBCB8B; }
+.plano-destaque .plano-preco { border-color: rgba(243, 238, 226, 0.16); color: var(--luz); }
 
 .plano-itens { display: grid; gap: 12px; margin-bottom: 28px; }
 .plano-itens li {
@@ -1388,7 +1403,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
 .plano-destaque .plano-itens li::before {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230A2A20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat,
-    var(--mel);
+    var(--luz);
 }
 .plano-btn { margin-top: auto; width: 100%; }
 .plano-destaque .btn-line { border-color: rgba(243, 238, 226, 0.35); color: var(--creme); }
@@ -1530,10 +1545,10 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   color: var(--creme);
   overflow: hidden;
 }
-/* No CTA a aurora usa tons verdes e mel mais fortes, sobre o verde escuro */
+/* No CTA a aurora usa tons verdes mais fortes, sobre o verde escuro */
 .aurora-cta span:nth-child(1) { background: rgba(59, 117, 88, 0.7); }
 .aurora-cta span:nth-child(2) { background: rgba(30, 85, 67, 0.9); }
-.aurora-cta span:nth-child(3) { background: color-mix(in srgb, var(--mel) 22%, transparent); }
+.aurora-cta span:nth-child(3) { background: color-mix(in srgb, var(--luz) 20%, transparent); }
 .cta-inner { position: relative; text-align: center; }
 
 .cta-title {
@@ -1574,7 +1589,7 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   padding-bottom: 28px;
   border-bottom: 1px solid rgba(243, 238, 226, 0.1);
 }
-.footer-marca svg { color: var(--creme); margin-bottom: 14px; }
+.footer-marca .logo-txt { display: inline-block; color: var(--creme); font-size: 20px; margin-bottom: 14px; }
 .footer-marca p { max-width: 36ch; }
 
 .footer-links { display: flex; gap: 28px; }
@@ -1743,4 +1758,15 @@ html:not(.js) .wa-float { opacity: 1; transform: none; pointer-events: auto; }
   .bx-art *,
   .onda svg { animation: none !important; }
   .vitrine { translate: none; }
+}
+
+
+/* ── TROCA DO PAINEL ───────────────────────
+   Quando a pessoa troca de exemplo (Barbearia, Loja...), o scripts.js
+   coloca .trocando no conteúdo do painel: ele some e reaparece suave.
+─────────────────────────────────────────── */
+.painel-main.trocando { animation: painel-troca 0.55s var(--suave); }
+@keyframes painel-troca {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
 }

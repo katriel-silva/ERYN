@@ -8,7 +8,7 @@
    3. Rolagem: botão do WhatsApp e linha do "Como funciona"
    3b. Mini animações dos serviços (só rodam quando visíveis)
    4. Perguntas frequentes (accordion)
-   5. Celular demonstrativo do hero (conversas animadas)
+   5. Vitrine do hero: painel + celular trocam juntos por exemplo
    6. Horizonte do topo (brilho e vitrine reagem à rolagem)
 ════════════════════════════════════════ */
 
@@ -163,15 +163,26 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 
 /* ──────────────────────────────────────
-   5. CELULAR DEMONSTRATIVO
-   Mostra, mensagem por mensagem, como seria o atendimento
-   automático em três tipos de negócio. São EXEMPLOS fictícios.
+   5. VITRINE DO HERO (PAINEL + CELULAR)
+   Cada aba (Barbearia, Loja, Restaurante, Empresa) é uma "cena".
+   Ao trocar de cena, mudam JUNTOS:
+     - o painel do computador (menu, números, lista e gráfico)
+     - a conversa do celular, mensagem por mensagem
+   São EXEMPLOS fictícios, não clientes reais.
 
-   Para editar um exemplo, mexa no objeto CENAS abaixo:
+   Para editar um exemplo, mexa no objeto CENAS abaixo.
+   Conversa (msgs):
      de:    'cliente' (balão da esquerda) ou 'negocio' (da direita)
      texto: o que está escrito no balão
      card:  opcional, um cartãozinho dentro do balão { titulo, sub }
      hora:  horário que aparece no canto do balão
+   Painel (painel):
+     menu:    itens do menu lateral (o primeiro fica marcado)
+     ola:     frase de boas-vindas
+     cards:   três números { rotulo, numero, sub } (o primeiro é o verde escuro)
+     lista:   { titulo, linhas: [hora/código, texto, situação, ok?] }
+              ok = true → selo verde; false → selo bege (pendente)
+     grafico: { titulo, barras: alturas em %, hoje: posição da barra escura }
 ────────────────────────────────────── */
 (function () {
   var CENAS = {
@@ -179,6 +190,24 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       inicial: 'B',
       nome: 'Barbearia',
       aviso: 'Novo agendamento: amanhã, 15h30',
+      painel: {
+        menu: ['Início', 'Agenda', 'Clientes', 'Serviços', 'Mensagens'],
+        ola: 'Boa noite! Aqui está o resumo de hoje.',
+        cards: [
+          { rotulo: 'Agendamentos hoje', numero: '12', sub: '3 novos desde ontem' },
+          { rotulo: 'Respondidas sozinhas', numero: '38', sub: 'fora do horário: 9' },
+          { rotulo: 'Lembretes enviados', numero: '11', sub: 'nenhuma falta hoje' }
+        ],
+        lista: {
+          titulo: 'Próximos horários',
+          linhas: [
+            ['14:00', 'Corte e barba', 'confirmado', true],
+            ['15:30', 'Corte', 'confirmado', true],
+            ['16:00', 'Sobrancelha', 'aguardando', false]
+          ]
+        },
+        grafico: { titulo: 'Agendamentos na semana', barras: [45, 62, 54, 78, 70, 92, 36], hoje: 5 }
+      },
       msgs: [
         { de: 'cliente', texto: 'Oi! Tem horário amanhã à tarde?', hora: '19:42' },
         { de: 'negocio', texto: 'Oi! Amanhã tenho 14h, 15h30 e 17h. Qual fica melhor pra você?', hora: '19:42' },
@@ -190,6 +219,24 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       inicial: 'L',
       nome: 'Loja',
       aviso: 'Novo pedido recebido pelo catálogo',
+      painel: {
+        menu: ['Início', 'Pedidos', 'Catálogo', 'Estoque', 'Clientes'],
+        ola: 'Bom dia! Aqui está o resumo de hoje.',
+        cards: [
+          { rotulo: 'Pedidos pelo catálogo', numero: '7', sub: '2 chegaram agora' },
+          { rotulo: 'Respondidas sozinhas', numero: '26', sub: 'fora do horário: 6' },
+          { rotulo: 'Para separar', numero: '3', sub: '1 para retirada' }
+        ],
+        lista: {
+          titulo: 'Últimos pedidos',
+          linhas: [
+            ['#312', 'Conjunto moletom', 'separado', true],
+            ['#311', 'Vestido floral', 'enviado', true],
+            ['#310', 'Body manga longa', 'a pagar', false]
+          ]
+        },
+        grafico: { titulo: 'Vendas na semana', barras: [38, 52, 47, 60, 84, 96, 58], hoje: 4 }
+      },
       msgs: [
         { de: 'cliente', card: { titulo: 'Pedido pelo catálogo', sub: 'Conjunto moletom, tamanho 4' }, texto: 'Quero esse!', hora: '10:15' },
         { de: 'negocio', texto: 'Ótima escolha! O tamanho 4 está em pronta entrega. Pode confirmar o endereço?', hora: '10:15' },
@@ -201,6 +248,24 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       inicial: 'R',
       nome: 'Restaurante',
       aviso: 'Respondido às 23h, sem ninguém online',
+      painel: {
+        menu: ['Início', 'Pedidos', 'Cardápio', 'Reservas', 'Mensagens'],
+        ola: 'Boa noite! Veja como foi o dia.',
+        cards: [
+          { rotulo: 'Respondidas sozinhas', numero: '54', sub: 'depois das 22h: 11' },
+          { rotulo: 'Pedidos hoje', numero: '23', sub: '8 pelo cardápio online' },
+          { rotulo: 'Reservas domingo', numero: '6', sub: '2 novas hoje' }
+        ],
+        lista: {
+          titulo: 'Pedidos de hoje',
+          linhas: [
+            ['11:42', 'Marmita média (2x)', 'entregue', true],
+            ['12:05', 'Feijoada completa', 'entregue', true],
+            ['19:30', 'Executivo frango', 'preparando', false]
+          ]
+        },
+        grafico: { titulo: 'Pedidos na semana', barras: [30, 44, 50, 58, 72, 100, 88], hoje: 3 }
+      },
       msgs: [
         { de: 'cliente', texto: 'Vocês abrem domingo?', hora: '23:10' },
         { de: 'negocio', texto: 'Abrimos sim! Domingo, das 11h às 14h30. Quer ver o cardápio?', hora: '23:10' },
@@ -212,6 +277,24 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       inicial: 'D',
       nome: 'Distribuidora',
       aviso: 'Consulta resolvida sem ocupar a equipe',
+      painel: {
+        menu: ['Início', 'Pedidos', 'Financeiro', 'Equipe', 'Relatórios'],
+        ola: 'Bom dia! Aqui está a operação de hoje.',
+        cards: [
+          { rotulo: 'Consultas automáticas', numero: '112', sub: '6h da equipe livres' },
+          { rotulo: 'Pedidos faturados', numero: '37', sub: '5 desde ontem' },
+          { rotulo: 'Notas enviadas', numero: '29', sub: 'direto no WhatsApp' }
+        ],
+        lista: {
+          titulo: 'Pedidos em andamento',
+          linhas: [
+            ['4821', 'Sai amanhã cedo', 'faturado', true],
+            ['4818', 'Entrega até 17h', 'em rota', true],
+            ['4815', 'No estoque', 'separando', false]
+          ]
+        },
+        grafico: { titulo: 'Pedidos na semana', barras: [66, 74, 70, 82, 90, 40, 18], hoje: 4 }
+      },
       msgs: [
         { de: 'cliente', texto: 'Bom dia! Qual o status do pedido 4821?', hora: '08:31' },
         { de: 'negocio', texto: 'Bom dia! O pedido 4821 foi faturado hoje às 8h e sai para entrega amanhã cedo.', hora: '08:31' },
@@ -229,6 +312,18 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   var toastTxt = document.getElementById('demo-toast-txt');
   var abas     = document.querySelectorAll('.demo-tab');
   if (!chat) return;
+
+  // Partes do painel do computador (podem não existir em versões antigas do HTML)
+  var pmLogo   = document.getElementById('pm-logo');
+  var pmMenu   = document.getElementById('pm-menu');
+  var pmMain   = document.getElementById('pm-main');
+  var pmOla    = document.getElementById('pm-ola');
+  var pmCards  = document.getElementById('pm-cards');
+  var pmListaT = document.getElementById('pm-lista-titulo');
+  var pmLista  = document.getElementById('pm-lista');
+  var pmGrafT  = document.getElementById('pm-grafico-titulo');
+  var pmGraf   = document.getElementById('pm-grafico');
+  var primeiraVez = true;   // na 1ª vez as barras esperam a vitrine aparecer
 
   var rodada = 0;          // muda a cada troca de cena; cancela timers antigos
   var automatico = true;   // passa sozinho de cena até a pessoa clicar numa aba
@@ -276,9 +371,75 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     return el;
   }
 
-  // Atualiza cabeçalho e abas para a cena escolhida
+  // Cria um elemento com classe e texto (textContent evita injetar HTML)
+  function el(tag, classe, texto) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  }
+
+  // Monta o painel do computador com os dados da cena
+  function montarPainel(cena) {
+    var p = cena.painel;
+    if (!p || !pmMain) return;
+
+    // Logo do painel = nome do negócio (o mesmo do celular)
+    pmLogo.textContent = cena.nome;
+
+    // Menu lateral: o primeiro item fica marcado
+    pmMenu.innerHTML = '';
+    p.menu.forEach(function (item, i) {
+      pmMenu.appendChild(el('span', 'pm-item' + (i === 0 ? ' ativo' : ''), item));
+    });
+
+    pmOla.textContent = p.ola;
+
+    // Três números; o primeiro é o cartão verde escuro
+    pmCards.innerHTML = '';
+    p.cards.forEach(function (c, i) {
+      var card = el('div', 'pm-card' + (i === 0 ? ' pm-card-destaque' : ''));
+      card.appendChild(el('small', '', c.rotulo));
+      card.appendChild(el('strong', '', c.numero));
+      card.appendChild(el('em', '', c.sub));
+      pmCards.appendChild(card);
+    });
+
+    // Lista (horários, pedidos...) com o selo de situação
+    pmListaT.textContent = p.lista.titulo;
+    pmLista.innerHTML = '';
+    p.lista.linhas.forEach(function (l) {
+      var linha = el('div', 'pm-linha');
+      linha.appendChild(el('span', '', l[0]));
+      linha.appendChild(document.createTextNode(l[1]));
+      linha.appendChild(el('i', l[3] ? 'ok' : '', l[2]));
+      pmLista.appendChild(linha);
+    });
+
+    // Gráfico: barras novas para a animação de "crescer" rodar de novo
+    pmGrafT.textContent = p.grafico.titulo;
+    pmGraf.innerHTML = '';
+    var atrasoBase = primeiraVez ? 1.0 : 0.15;   // segundos
+    p.grafico.barras.forEach(function (h, i) {
+      var barra = el('span', i === p.grafico.hoje ? 'hoje' : '');
+      barra.style.setProperty('--h', h + '%');
+      barra.style.animationDelay = (atrasoBase + i * 0.06) + 's';
+      pmGraf.appendChild(barra);
+    });
+
+    // Troca suave: some e reaparece (menos na primeira vez)
+    if (!primeiraVez && !semMovimento) {
+      pmMain.classList.remove('trocando');
+      void pmMain.offsetWidth;          // força o navegador a reiniciar a animação
+      pmMain.classList.add('trocando');
+    }
+    primeiraVez = false;
+  }
+
+  // Atualiza cabeçalho, painel e abas para a cena escolhida
   function prepararCena(chave) {
     var cena = CENAS[chave];
+    montarPainel(cena);
     nomeEl.textContent = cena.nome;
     avEl.textContent = cena.inicial;
     toastTxt.textContent = cena.aviso;
