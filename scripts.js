@@ -10,6 +10,7 @@
    4. Perguntas frequentes (accordion)
    5. Vitrine do hero: painel + celular trocam juntos por exemplo
    6. Horizonte do topo (brilho e vitrine reagem à rolagem)
+   7. Formulário de contato (abre o WhatsApp com a mensagem pronta)
 ════════════════════════════════════════ */
 
 
@@ -541,4 +542,62 @@ var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.requestAnimationFrame(atualizar);
   }, { passive: true });
   atualizar();
+}());
+
+
+/* ──────────────────────────────────────
+   7. FORMULÁRIO DE CONTATO
+   O site não tem servidor, então o formulário não "envia" nada.
+   Ele junta as respostas numa frase e abre o WhatsApp da Eryn
+   com essa mensagem já escrita: a pessoa só aperta enviar.
+────────────────────────────────────── */
+(function () {
+  var form = document.getElementById('form-contato');
+  if (!form) return;
+
+  var WHATSAPP = '5546988224523';   // número da Eryn (55 + DDD + número)
+  var nome    = document.getElementById('f-nome');
+  var negocio = document.getElementById('f-negocio');
+  var precisa = document.getElementById('f-precisa');
+  var erro    = document.getElementById('f-erro');
+
+  // Marca o campo como válido/inválido (o CSS pinta a borda de vermelho)
+  function marcar(campo) {
+    var vazio = campo.value.trim() === '';
+    campo.setAttribute('aria-invalid', vazio ? 'true' : 'false');
+    return !vazio;
+  }
+
+  // Ao digitar, tira o vermelho do campo
+  [nome, negocio].forEach(function (campo) {
+    campo.addEventListener('input', function () {
+      if (campo.value.trim() !== '') campo.setAttribute('aria-invalid', 'false');
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();   // impede o navegador de recarregar a página
+
+    // Os dois campos de texto são obrigatórios
+    var ok = marcar(nome) & marcar(negocio);   // & (e não &&) para marcar os dois
+    erro.hidden = !!ok;
+    if (!ok) {
+      (nome.value.trim() === '' ? nome : negocio).focus();
+      return;
+    }
+
+    var texto = 'Oi! Sou ' + nome.value.trim() +
+                ', do(a) ' + negocio.value.trim() +
+                '. Tenho interesse em: ' + precisa.value + '.';
+
+    // encodeURIComponent transforma espaços e acentos num formato que cabe no link
+    var link = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
+
+    // Abre numa aba nova; se o navegador bloquear, abre na mesma aba.
+    // (Não usamos a opção 'noopener' aqui porque com ela o window.open
+    //  sempre devolve null e a gente não saberia se a aba abriu.)
+    var aba = window.open(link, '_blank');
+    if (aba) aba.opener = null;          // a aba nova não controla esta página
+    else window.location.href = link;
+  });
 }());
