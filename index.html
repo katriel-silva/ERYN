@@ -50,11 +50,11 @@
 
   <!-- Todo o visual está em styles.css -->
   <!--
-    ?v=12 no fim dos arquivos: "versão". Quando mudar o CSS ou o JS,
+    ?v=13 no fim dos arquivos: "versão". Quando mudar o CSS ou o JS,
     aumente esse número (v=4, v=5...) nos três arquivos. Assim o navegador
     e o GitHub Pages baixam o arquivo novo na hora, em vez de usar o antigo guardado.
   -->
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 
   <!--
     DADOS ESTRUTURADOS (JSON-LD)
@@ -630,9 +630,9 @@
 
     <!-- ══════════════════════════════════════
          EQUIPE
-         Um cartão por sócio. Para trocar a foto, salve o arquivo
-         na pasta fotos/ e mude o src do <img>.
-         Quem ainda não tem foto usa as iniciais (<span class="membro-av">).
+         Um cartão por sócio, com a foto em pé (formato 4:5) no topo.
+         Para trocar a foto, salve o arquivo na pasta fotos/ com o
+         mesmo nome (ex.: fotos/joao.jpg), de preferência em pé.
     ══════════════════════════════════════ -->
     <section class="sec sec-floresta" id="equipe">
       <div class="wrap">
@@ -641,23 +641,21 @@
 
         <div class="equipe">
           <article class="membro reveal">
-            <img class="membro-av" src="fotos/katriel.jpg" alt="Foto de Katriel Alves da Silva" width="96" height="96" loading="lazy" />
+            <img class="membro-foto" src="fotos/katriel.jpg" alt="Foto de Katriel Alves da Silva" width="560" height="700" loading="lazy" />
             <h3 class="membro-nome">Katriel Alves da Silva</h3>
             <p class="membro-papel">Full-stack · atendimento</p>
             <p class="membro-txt">É quem conversa com você primeiro e acompanha o projeto do começo ao fim.</p>
           </article>
 
           <article class="membro reveal">
-            <!-- Sem foto por enquanto: troque por
-                 <img class="membro-av" src="fotos/matheus.jpg" alt="Foto de Matheus Renk" width="96" height="96" loading="lazy" /> -->
-            <span class="membro-av" aria-hidden="true">MR</span>
+            <img class="membro-foto" src="fotos/matheus.jpg" alt="Foto de Matheus Renk" width="560" height="700" loading="lazy" />
             <h3 class="membro-nome">Matheus Renk</h3>
             <p class="membro-papel">Front-end · telas e visual</p>
             <p class="membro-txt">Cuida de tudo que você e seus clientes veem e tocam.</p>
           </article>
 
           <article class="membro reveal">
-            <img class="membro-av" src="fotos/joao.jpg" alt="Foto de João Pedro Martins" width="96" height="96" loading="lazy" />
+            <img class="membro-foto" src="fotos/joao.jpg" alt="Foto de João Pedro Martins" width="560" height="700" loading="lazy" />
             <h3 class="membro-nome">João Pedro Martins</h3>
             <p class="membro-papel">Back-end · sistemas</p>
             <p class="membro-txt">Faz a agenda, os pedidos e as automações funcionarem por trás.</p>
@@ -824,6 +822,6 @@
   </footer>
 
   <!-- Toda a interatividade está em scripts.js (defer = roda depois do HTML carregar) -->
-  <script src="scripts.js?v=12" defer></script>
+  <script src="scripts.js?v=13" defer></script>
 </body>
 </html>
